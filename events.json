@@ -27,6 +27,16 @@
    "topic": "Ganesh ji · vighnaharta (painting wala test)",
    "piece": "ganesh-painting",
    "stage": "uploading"
+  },
+  {
+   "t": "2026-12-22T19:38:59+05:30",
+   "agent": "director",
+   "status": "done",
+   "text": "Ganesh ji wala short schedule ho gaya: Budhvar 23 Dec, shaam 6 baje public hoga.",
+   "run": "2026-12-22",
+   "topic": "Ganesh ji · vighnaharta (painting wala)",
+   "piece": "ganesh-painting",
+   "stage": "uploaded"
   }
  ]
 }
