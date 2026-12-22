@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T19:21:54+05:30",
+ "updated": "2026-12-22T19:38:48+05:30",
  "goal": {
   "subs": 500,
   "shortsViews": 3000000
@@ -43,6 +43,21 @@
    "likes": "—",
    "subs": "—",
    "lesson": "Subah ka upload: shaam se tulna karni hai."
+  },
+  {
+   "date": "2026-12-23",
+   "name": "ganesh-painting",
+   "topic": "Ganesh ji",
+   "style": "painting",
+   "at": "Budh 18:00 (schedule hai)",
+   "v24": "—",
+   "v24n": null,
+   "v7": "—",
+   "v7n": null,
+   "stay": "—",
+   "likes": "—",
+   "subs": "—",
+   "lesson": "Pehla painting wala short: purane style se tulna karni hai."
   }
  ],
  "lessons": {
