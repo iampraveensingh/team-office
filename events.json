@@ -92,6 +92,14 @@
    "text": "Pehli tasveer ban gayi. Baaki teen (suar, shikari se saamna, Mahadev ka darshan) aur awaaz ban rahi hai",
    "run": "2026-12-22",
    "piece": "mahadev-kirat"
+  },
+  {
+   "t": "2026-12-22T20:28:42+05:30",
+   "agent": "video-maker",
+   "status": "working",
+   "text": "Chaaron tasveerein aur awaaz tayyar (lagbhag 42 second). Ab animation jod raha hai",
+   "run": "2026-12-22",
+   "piece": "mahadev-kirat"
   }
  ]
 }
