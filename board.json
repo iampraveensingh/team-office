@@ -1,0 +1,81 @@
+{
+ "updated": "2026-12-22T19:21:54+05:30",
+ "goal": {
+  "subs": 500,
+  "shortsViews": 3000000
+ },
+ "channel": [
+  {
+   "date": "2026-12-22",
+   "subs": 416,
+   "views7": null,
+   "shorts90": null,
+   "note": ""
+  }
+ ],
+ "shorts": [
+  {
+   "date": "2026-12-21",
+   "name": "mahadev-short",
+   "topic": "Mahadev",
+   "style": "flowfield",
+   "at": "Som 17:52",
+   "v24": "1.4K (17h)",
+   "v24n": 1400,
+   "v7": "—",
+   "v7n": null,
+   "stay": "53.7",
+   "likes": "102",
+   "subs": "+10",
+   "lesson": "Shuru ka frame khaali tha → swipe zyada. Shaam ka samay accha."
+  },
+  {
+   "date": "2026-12-22",
+   "name": "hanuman-short",
+   "topic": "Hanuman ji",
+   "style": "flowfield",
+   "at": "Mangal 10:55",
+   "v24": "—",
+   "v24n": null,
+   "v7": "—",
+   "v7n": null,
+   "stay": "—",
+   "likes": "—",
+   "subs": "—",
+   "lesson": "Subah ka upload: shaam se tulna karni hai."
+  }
+ ],
+ "lessons": {
+  "works": [
+   "Mahadev, Hanuman ji aur Ganesh ji ke chhote status shorts.",
+   "Shaam 6 baje ke aas-paas ka upload (Mahadev short: 1.4K views, 102 likes, +10 subscribers).",
+   "Aakhir me \"comment me likhiye\" wali line."
+  ],
+  "fails": [
+   "Shuru ka khaali frame: Mahadev short me 46% log shuru me hi swipe kar gaye.",
+   "Pets, Durga aur 60 second ki lambi video (lagbhag 20 views)."
+  ],
+  "next": [
+   "Subah ka upload ya shaam ka: Hanuman short (subah 10:55) ke numbers se tulna.",
+   "Painting wala naya tareeka (Ganesh ji test) purane tareeke se behtar rokta hai ya nahi.",
+   "Har short ke do hook likh kar behtar wala chunna."
+  ]
+ },
+ "weekdays": [
+  "Surya Dev",
+  "Mahadev (Shiv ji)",
+  "Hanuman ji",
+  "Ganesh ji",
+  "Vishnu ji / Sai Baba",
+  "Lakshmi ji / Santoshi Maa",
+  "Shani Dev / Hanuman ji"
+ ],
+ "festivals": [],
+ "weekly": null,
+ "today": {
+  "date": "2026-12-22",
+  "name": "ganesh-painting",
+  "title": "विघ्नहर्ता गणेश 🙏 गणपति बप्पा मोरया #shorts",
+  "thumb": "thumbs/ganesh-painting.jpg"
+ }
+}
