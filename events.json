@@ -172,6 +172,14 @@
    "text": "Sudhaar lag gaye. Video dobara ban raha hai (lagbhag 6 minute)",
    "run": "2026-12-22",
    "piece": "mahadev-kirat"
+  },
+  {
+   "t": "2026-12-22T21:18:13+05:30",
+   "agent": "video-maker",
+   "status": "done",
+   "text": "Sudhaar ke baad naya video tayyar: 42 second, 9 MB",
+   "run": "2026-12-22",
+   "piece": "mahadev-kirat"
   }
  ]
 }
