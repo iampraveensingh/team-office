@@ -59,6 +59,15 @@
    "text": "Pehla kahani wala short shuru: Mahadev aur Arjun (Kirat roop)",
    "run": "2026-12-22",
    "topic": "Mahadev · Kirat roop me Arjun ki pariksha (kahani)"
+  },
+  {
+   "t": "2026-12-22T20:17:00+05:30",
+   "agent": "script-writer",
+   "status": "working",
+   "text": "Mahadev aur Arjun ki kahani ki script likh raha hai (40 second ke aas-paas)",
+   "run": "2026-12-22",
+   "topic": "Mahadev · Kirat roop me Arjun ki pariksha (kahani)",
+   "piece": "mahadev-kirat"
   }
  ]
 }
