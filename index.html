@@ -462,7 +462,7 @@ function render() {
   const run = events.filter((e) => e.run === today);
   const withTopic = run.find((e) => e.topic), withPiece = run.find((e) => e.piece);
   const dirStage = (run.find((e) => e.agent === "director" && e.stage) || {}).stage || "";
-  $("run-title").textContent = withTopic ? withTopic.topic : run.length ? "Vishay chuna ja raha hai" : "Aaj abhi kaam shuru nahi hua";
+  $("run-title").textContent = withTopic ? withTopic.topic : run.some((e) => e.status !== "idle") ? "Vishay chuna ja raha hai" : "Aaj abhi kaam shuru nahi hua";
   $("run-sub").textContent = withPiece ? "Video ka naam: " + withPiece.piece : "";
   const stepState = (key) => {
     if (key === "approve") return dirStage === "approval" ? "need" : dirStage === "uploading" || dirStage === "uploaded" ? "done" : "";
