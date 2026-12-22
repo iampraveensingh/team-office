@@ -100,6 +100,14 @@
    "text": "Chaaron tasveerein aur awaaz tayyar (lagbhag 42 second). Ab animation jod raha hai",
    "run": "2026-12-22",
    "piece": "mahadev-kirat"
+  },
+  {
+   "t": "2026-12-22T20:30:44+05:30",
+   "agent": "video-maker",
+   "status": "working",
+   "text": "Pehla namoona dekha. Shikari wali tasveer dobara ban rahi hai (aam shikari jaisa dikhe), phir poora video banega",
+   "run": "2026-12-22",
+   "piece": "mahadev-kirat"
   }
  ]
 }
