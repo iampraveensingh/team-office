@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ThePraveenVibe team office</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a wall board on top (today's short, 8 steps), then the office floor:
+   the director's cabin across the top and six desks in a grid; the notice board sits beside the floor on wide screens. */
+:root {
+  --floor: #eef1ec;
+  --surface: #ffffff;
+  --ink: #1f2a2e;
+  --muted: #5e6b70;
+  --line: #d5dbd3;
+  --wood: #c8975a;
+  --wood-d: #a87840;
+  --wall: #e2e8e1;
+  --screen: #26343a;
+  --accent: #2f5d8a;
+  --busy: #c9640a;
+  --ok: #24794b;
+  --wait: #6a43c4;
+  --bad: #bb2f26;
+  --off: #8b979b;
+  --tint: 12%;
+  --display: "Baloo 2", "Nirmala UI", "Mangal", system-ui, sans-serif;
+  --body: "Hind", "Nirmala UI", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --floor: #141a1d; --surface: #1d262a; --ink: #e8eef0; --muted: #9db0b6; --line: #2f3b41;
+    --wood: #8a6a42; --wood-d: #6b5030; --wall: #232e33; --screen: #0e1417;
+    --accent: #7fb2e5; --busy: #ffa347; --ok: #5cc48a; --wait: #b197f5; --bad: #f0776c; --off: #5f6d72; --tint: 18%;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --floor: #141a1d; --surface: #1d262a; --ink: #e8eef0; --muted: #9db0b6; --line: #2f3b41;
+  --wood: #8a6a42; --wood-d: #6b5030; --wall: #232e33; --screen: #0e1417;
+  --accent: #7fb2e5; --busy: #ffa347; --ok: #5cc48a; --wait: #b197f5; --bad: #f0776c; --off: #5f6d72; --tint: 18%;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--floor); color: var(--ink);
+  font: 400 16px/1.5 var(--body);
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 56px 56px; background-position: -1px -1px;
+}
+.wrap { max-width: 1180px; margin: 0 auto; padding: 20px 16px 40px; display: flex; flex-direction: column; gap: 18px; }
+h1, h2, h3 { font-family: var(--display); margin: 0; line-height: 1.15; text-wrap: balance; }
+p { margin: 0; }
+
+/* ---- top bar */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.mark { width: 44px; height: 44px; border-radius: 12px; background: var(--busy); color: #fff; display: grid; place-items: center; font: 700 24px/1 var(--display); }
+.brand h1 { font-size: 26px; }
+.brand p { color: var(--muted); font-size: 14px; }
+.conn { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-size: 14px; font-weight: 500; }
+.conn i { width: 10px; height: 10px; border-radius: 50%; background: var(--off); }
+.conn.live i { background: var(--ok); animation: pulse 2s infinite; }
+.conn.warn i { background: var(--busy); }
+.conn.down i { background: var(--bad); }
+
+/* ---- wall board */
+.board { background: var(--surface); border: 1px solid var(--line); border-top: 6px solid var(--accent); border-radius: 14px; padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 12px; }
+.board-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.board-head h2 { font-size: 20px; }
+.board-head span { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+#run-title { font-size: 18px; font-weight: 600; overflow-wrap: anywhere; }
+#run-sub { color: var(--muted); font-size: 14px; overflow-wrap: anywhere; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; }
+.steps li { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500; color: var(--muted); min-width: 0; }
+.steps li::before { content: ""; height: 8px; border-radius: 4px; background: var(--line); }
+.steps li b { font-weight: 600; display: block; overflow-wrap: anywhere; }
+.steps li small { font-size: 12px; font-weight: 400; }
+.steps li.done { color: var(--ink); } .steps li.done::before { background: var(--ok); }
+.steps li.active { color: var(--ink); } .steps li.active::before { background: var(--busy); animation: pulse 1.6s infinite; }
+.steps li.need { color: var(--ink); } .steps li.need::before { background: var(--wait); animation: pulse 1.6s infinite; }
+.steps li.error { color: var(--ink); } .steps li.error::before { background: var(--bad); }
+.sched { font-size: 14px; color: var(--muted); }
+
+/* ---- floor */
+.office { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 18px; align-items: start; }
+.floor { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.desks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.desk { --c: var(--off); background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+.desk.s-working { --c: var(--busy); } .desk.s-done { --c: var(--ok); } .desk.s-waiting { --c: var(--wait); } .desk.s-error { --c: var(--bad); }
+.desk.s-working, .desk.s-waiting, .desk.s-error { border-color: var(--c); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) var(--tint), transparent); }
+
+.scene { position: relative; height: 104px; background: var(--wall); border-bottom: 1px solid var(--line); overflow: hidden; }
+.scene .window { position: absolute; top: 12px; right: 14px; width: 54px; height: 34px; border-radius: 4px; border: 2px solid var(--line); background: linear-gradient(90deg, transparent 48%, var(--line) 48% 52%, transparent 52%), color-mix(in srgb, var(--accent) 14%, var(--surface)); }
+.scene .slab { position: absolute; left: 10%; right: 10%; bottom: 0; height: 22px; background: var(--wood); border-radius: 6px 6px 0 0; border-top: 4px solid var(--wood-d); }
+.scene .monitor { position: absolute; left: 50%; bottom: 26px; width: 74px; height: 50px; margin-left: -6px; border-radius: 6px; background: var(--screen); border: 3px solid var(--ink); display: flex; flex-direction: column; justify-content: center; gap: 5px; padding: 0 9px; }
+.scene .monitor::after { content: ""; position: absolute; left: 50%; bottom: -9px; width: 22px; height: 6px; margin-left: -11px; background: var(--ink); border-radius: 2px; }
+.scene .monitor span { height: 4px; border-radius: 2px; background: var(--c); opacity: 0.2; transform-origin: left; }
+.scene .monitor span:nth-child(1) { width: 80%; } .scene .monitor span:nth-child(2) { width: 55%; } .scene .monitor span:nth-child(3) { width: 68%; }
+.s-working .monitor span { opacity: 1; animation: type 1.5s infinite; }
+.s-working .monitor span:nth-child(2) { animation-delay: 0.25s; } .s-working .monitor span:nth-child(3) { animation-delay: 0.5s; }
+.s-done .monitor span, .s-waiting .monitor span, .s-error .monitor span { opacity: 0.85; }
+.scene .person { position: absolute; left: 50%; bottom: 14px; width: 60px; height: 74px; margin-left: -76px; }
+.scene .person .head { fill: color-mix(in srgb, var(--c) 55%, var(--surface)); }
+.scene .person .body { fill: var(--c); }
+.scene .person .chair { fill: none; stroke: var(--off); stroke-width: 4; stroke-linecap: round; }
+.s-idle .person .head, .s-idle .person .body { display: none; }
+.desk:not(.s-idle) .person .chair { display: none; }
+.s-working .person { animation: nod 1.5s ease-in-out infinite; }
+.scene .badge { position: absolute; left: 50%; top: 10px; margin-left: -96px; min-width: 26px; height: 26px; padding: 0 6px; border-radius: 13px; background: var(--c); color: var(--surface); font: 700 16px/26px var(--display); text-align: center; }
+.s-idle .badge, .s-working .badge { display: none; }
+
+.info { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.info h3 { font-size: 18px; }
+.job { color: var(--muted); font-size: 14px; }
+.state { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--c); background: color-mix(in srgb, var(--c) var(--tint), transparent); border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); }
+.pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+.s-idle .pill { color: var(--muted); }
+.state time { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.saying { font-size: 15px; overflow-wrap: anywhere; border-left: 3px solid var(--c); padding-left: 10px; }
+.s-idle .saying { color: var(--muted); }
+
+.cabin { flex-direction: row; }
+.cabin .scene { width: 240px; height: auto; min-height: 120px; border-bottom: 0; border-right: 1px solid var(--line); flex: none; }
+.cabin .scene::before { content: "CABIN"; position: absolute; left: 12px; top: 10px; font: 700 11px/1 var(--display); letter-spacing: 0.14em; color: var(--muted); }
+
+/* ---- notice board */
+.feed { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.feed h2 { font-size: 18px; }
+.feed ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; max-height: 640px; overflow-y: auto; }
+.feed li { --c: var(--off); display: grid; grid-template-columns: 10px minmax(0, 1fr); gap: 10px; padding: 9px 0; border-top: 1px solid var(--line); font-size: 14px; }
+.feed li:first-child { border-top: 0; }
+.feed li::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--c); margin-top: 6px; }
+.feed li.s-working { --c: var(--busy); } .feed li.s-done { --c: var(--ok); } .feed li.s-waiting { --c: var(--wait); } .feed li.s-error { --c: var(--bad); }
+.feed .who { font-weight: 600; }
+.feed .when { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.feed .what { overflow-wrap: anywhere; }
+.empty { color: var(--muted); font-size: 14px; }
+
+.note { background: color-mix(in srgb, var(--wait) var(--tint), var(--surface)); border: 1px solid var(--wait); border-radius: 12px; padding: 10px 14px; font-size: 15px; font-weight: 500; }
+.note[hidden] { display: none; }
+.foot { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; color: var(--muted); font-size: 13px; }
+.foot a { color: var(--accent); font-weight: 600; }
+a:focus-visible, .feed ol:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+/* ---- count tiles */
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.tile { background: var(--surface); border: 1px solid var(--line); border-bottom: 4px solid var(--tc, var(--accent)); border-radius: 12px; padding: 10px 14px 8px; min-width: 0; }
+.tile .k { display: block; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); overflow-wrap: anywhere; }
+.tile b { font: 700 34px/1.15 var(--display); font-variant-numeric: tabular-nums; }
+.tile small { color: var(--muted); font-size: 13px; margin-left: 4px; }
+
+/* ---- the floor plan, seen from above */
+.map { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 12px 8px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.map-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 0 4px; }
+.map-head h2 { font-size: 18px; }
+.legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 5px; }
+.legend i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+.map-scroll { overflow-x: auto; }
+.map svg { display: block; width: 100%; min-width: 660px; height: auto; font-family: var(--body); }
+.map .carpet { fill: var(--floor); }
+.map .tiles { stroke: var(--line); stroke-width: 1; }
+.map .room { fill: var(--wall); stroke: var(--line); stroke-width: 2; }
+.map .room-top { fill: var(--rc, var(--accent)); }
+.map .room-name { font: 700 17px var(--display); fill: var(--ink); }
+.map .room-count { font-size: 13px; fill: var(--muted); text-anchor: end; }
+.map .dk { fill: var(--wood); stroke: var(--wood-d); stroke-width: 2; }
+.map .mon { fill: var(--screen); stroke: var(--ink); stroke-width: 2; }
+.map .mon.on { fill: var(--busy); animation: pulse 1.4s infinite; }
+.map .rug { fill: color-mix(in srgb, var(--accent) 10%, var(--surface)); stroke: var(--line); stroke-width: 2; }
+.map .tbl { fill: var(--wood); stroke: var(--wood-d); stroke-width: 3; }
+.map .tbl-text { font: 700 13px var(--display); fill: var(--surface); text-anchor: middle; }
+.map .hint { font-size: 12px; fill: var(--muted); text-anchor: middle; }
+.map .sofa { fill: color-mix(in srgb, var(--wait) 35%, var(--surface)); stroke: var(--line); stroke-width: 2; }
+.map .plant { fill: var(--ok); opacity: 0.8; }
+.map .who { --c: var(--off); transition: transform 1.8s cubic-bezier(0.45, 0, 0.25, 1); }
+.map .who.s-working { --c: var(--busy); } .map .who.s-done { --c: var(--ok); } .map .who.s-waiting { --c: var(--wait); } .map .who.s-error { --c: var(--bad); }
+.map .who .ring { fill: color-mix(in srgb, var(--c) 22%, transparent); stroke: var(--c); stroke-width: 3; }
+.map .who.s-idle .ring { stroke-dasharray: 3 5; fill: none; }
+.map .who .shadow { fill: var(--ink); opacity: 0.12; }
+.map .who .head { fill: #f0c9a4; stroke: var(--ink); stroke-width: 1.5; }
+.map .who .torso { stroke: var(--ink); stroke-width: 1.5; }
+.map .who .tag { font: 600 13px var(--body); fill: var(--ink); text-anchor: middle; paint-order: stroke; stroke: var(--surface); stroke-width: 4; stroke-linejoin: round; }
+.map .who .flag circle { fill: var(--c); }
+.map .who .flag text { font: 700 13px var(--display); fill: var(--surface); text-anchor: middle; }
+.map .who.s-idle .flag, .map .who.s-working .flag { display: none; }
+.map .who .dots { display: none; }
+.map .who.s-working .dots { display: block; }
+.map .who.s-working .dots circle { fill: var(--c); animation: hop 0.9s infinite; }
+.map .who.s-working .dots circle:nth-child(2) { animation-delay: 0.15s; } .map .who.s-working .dots circle:nth-child(3) { animation-delay: 0.3s; }
+.map .who.s-working .bob { animation: nod 1.2s ease-in-out infinite; }
+
+@keyframes hop { 30% { transform: translateY(-4px); } 60%, 100% { transform: none; } }
+@keyframes pulse { 50% { opacity: 0.45; } }
+@keyframes type { 0% { transform: scaleX(0.15); } 60%, 100% { transform: scaleX(1); } }
+@keyframes nod { 50% { transform: translateY(2px); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } .map .who { transition: none; } }
+@media (max-width: 760px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+@media (max-width: 980px) { .office { grid-template-columns: minmax(0, 1fr); } .feed ol { max-height: 420px; } }
+@media (max-width: 760px) { .desks { grid-template-columns: repeat(2, minmax(0, 1fr)); } .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 12px; } }
+@media (max-width: 480px) {
+  .desks { grid-template-columns: minmax(0, 1fr); }
+  .cabin { flex-direction: column; } .cabin .scene { width: auto; height: 104px; min-height: 0; border-right: 0; border-bottom: 1px solid var(--line); }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">ॐ</div>
+      <div>
+        <h1>Team office</h1>
+        <p>ThePraveenVibe · bhakti shorts banane wali team</p>
+      </div>
+    </div>
+    <div class="conn" id="conn" role="status"><i></i><span id="conn-text">Jud raha hai…</span></div>
+  </header>
+
+  <p class="note" id="demo-note" hidden>Ye namoona hai, asli kaam nahi. Asli office dekhne ke liye neeche "Asli office dekhein" dabaiye.</p>
+  <p class="note" id="need-note" hidden></p>
+
+  <section class="stats" aria-label="Ginti">
+    <div class="tile" style="--tc: var(--busy)"><span class="k">Abhi kaam par</span><b id="st-now">0</b><small>agent</small></div>
+    <div class="tile" style="--tc: var(--ok)"><span class="k">Aaj ke kaam poore</span><b id="st-today">0</b><small>kaam</small></div>
+    <div class="tile" style="--tc: var(--accent)"><span class="k">Is mahine kaam poore</span><b id="st-month">0</b><small>kaam</small></div>
+    <div class="tile" style="--tc: var(--wait)"><span class="k">Is mahine shorts tayyar</span><b id="st-shorts">0</b><small>short</small></div>
+  </section>
+
+  <section class="board" aria-labelledby="board-h">
+    <div class="board-head">
+      <h2 id="board-h">Aaj ka short</h2>
+      <span id="today-date"></span>
+    </div>
+    <div>
+      <p id="run-title">Aaj abhi kaam shuru nahi hua</p>
+      <p id="run-sub"></p>
+    </div>
+    <ol class="steps" id="steps"></ol>
+    <p class="sched" id="sched" hidden></p>
+  </section>
+
+  <section class="map" aria-labelledby="map-h">
+    <div class="map-head">
+      <h2 id="map-h">Office ka naksha</h2>
+      <div class="legend">
+        <span style="--c: var(--busy)"><i></i>desk par kaam</span>
+        <span style="--c: var(--ok)"><i></i>kaam dekar meeting table par</span>
+        <span style="--c: var(--wait)"><i></i>aapka intezaar</span>
+        <span style="--c: var(--bad)"><i></i>atka hua</span>
+        <span style="--c: var(--off)"><i></i>pantry me khaali</span>
+      </div>
+    </div>
+    <div class="map-scroll"><svg id="map" viewBox="0 0 1200 700" role="img" aria-labelledby="map-desc"><desc id="map-desc">Office ka naksha</desc></svg></div>
+  </section>
+
+  <div class="office">
+    <main class="floor" id="floor" aria-label="Team ki desks"></main>
+    <section class="feed" aria-labelledby="feed-h">
+      <h2 id="feed-h">Notice board</h2>
+      <ol id="feed" tabindex="0" aria-label="Taaza khabrein"></ol>
+      <p class="empty" id="feed-empty">Abhi tak koi khabar nahi. Team ke pehle run ke baad yahan dikhegi.</p>
+    </section>
+  </div>
+
+  <footer class="foot">
+    <span id="foot-info">Ye page team ke director ki likhi khabron se chalta hai. Nayi khabar lagbhag 1 minute me dikhti hai. Samay IST me hai.</span>
+    <a href="#namoona" id="demo-link">Namoona dekhein</a>
+  </footer>
+</div>
+
+<script>
+"use strict";
+// ---- the team (ids are the agent names the director writes in each update)
+const AGENTS = [
+  { id: "director", name: "Director", job: "Sabko kaam deta hai aur aapse haan leta hai" },
+  { id: "channel-analyst", name: "Analyst", job: "YouTube ke asli numbers padhta hai" },
+  { id: "topic-researcher", name: "Topic researcher", job: "Aaj ka vishay chunta hai" },
+  { id: "script-writer", name: "Script writer", job: "Hindi script likhta hai" },
+  { id: "video-maker", name: "Video maker", job: "Awaaz, animation aur video banata hai" },
+  { id: "quality-checker", name: "Quality checker", job: "Video ki jaanch karta hai" },
+  { id: "seo-packager", name: "SEO packager", job: "Title, description aur hashtags likhta hai" },
+];
+const AGENT_NAME = Object.fromEntries(AGENTS.map((a) => [a.id, a.name]));
+const STEPS = [
+  { key: "channel-analyst", label: "Numbers" }, { key: "topic-researcher", label: "Vishay" },
+  { key: "script-writer", label: "Script" }, { key: "video-maker", label: "Video" },
+  { key: "quality-checker", label: "Jaanch" }, { key: "seo-packager", label: "Title" },
+  { key: "approve", label: "Aapki haan" }, { key: "upload", label: "Upload" },
+];
+const STATUS = { working: "Kaam kar raha hai", done: "Kaam poora", waiting: "Aapka intezaar", error: "Atak gaya", idle: "Khaali" };
+const BADGE = { done: "✓", waiting: "?", error: "!" };
+const STALE_MS = 3 * 3600 * 1000;      // a "working" update older than this is no longer trusted
+const IST = "Asia/Kolkata";
+
+const $ = (id) => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const istDate = (d) => new Intl.DateTimeFormat("en-CA", { timeZone: IST }).format(d);            // YYYY-MM-DD
+const istClock = (d) => new Intl.DateTimeFormat("en-IN", { timeZone: IST, hour: "numeric", minute: "2-digit", hour12: true }).format(d);
+const istDay = (d) => new Intl.DateTimeFormat("en-IN", { timeZone: IST, day: "numeric", month: "short" }).format(d);
+const istLong = (d) => new Intl.DateTimeFormat("en-IN", { timeZone: IST, weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(d);
+function ago(ms) {
+  const m = Math.round((Date.now() - ms) / 60000);
+  if (m < 1) return "abhi";
+  if (m < 60) return m + " min pehle";
+  if (m < 24 * 60) return Math.round(m / 60) + " ghante pehle";
+  return istDay(new Date(ms)) + ", " + istClock(new Date(ms));
+}
+const clip = (v, n) => (typeof v === "string" ? v.slice(0, n) : "");
+
+// ---- build the floor once; updates only change text and classes
+function deskEl(a) {
+  const d = el("article", "desk s-idle" + (a.id === "director" ? " cabin" : "")); d.id = "desk-" + a.id;
+  const scene = el("div", "scene"); scene.setAttribute("aria-hidden", "true");
+  scene.append(el("div", "window"));
+  const person = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  person.setAttribute("class", "person"); person.setAttribute("viewBox", "0 0 60 74");
+  person.innerHTML = '<circle class="head" cx="30" cy="18" r="14"/><path class="body" d="M6 74V56c0-12 10-20 24-20s24 8 24 20v18z"/><path class="chair" d="M14 70V34c0-8 6-12 16-12s16 4 16 12v36"/>';
+  const mon = el("div", "monitor"); mon.append(el("span"), el("span"), el("span"));
+  scene.append(person, el("div", "badge"), mon, el("div", "slab"));
+  const info = el("div", "info");
+  const state = el("div", "state"); state.append(el("span", "pill", STATUS.idle), el("time"));
+  info.append(el("h3", null, a.name), el("p", "job", a.job), state, el("p", "saying", "Abhi koi kaam nahi"));
+  d.append(scene, info);
+  return d;
+}
+(function build() {
+  const floor = $("floor"), desks = el("div", "desks");
+  for (const a of AGENTS) (a.id === "director" ? floor : desks).append(deskEl(a));
+  floor.append(desks);
+  for (const s of STEPS) { const li = el("li"); li.id = "step-" + s.key; li.append(el("b", null, s.label), el("small", null, "baaki")); $("steps").append(li); }
+})();
+
+// ---- the floor plan (viewBox 1200x700): three rooms, the director's cabin, a meeting table and a pantry.
+// Where a person stands says what they are doing: own desk = working, meeting table = handed the work over, pantry = free.
+const ROOMS = [
+  { name: "Research", c: "#2a8c82", x: 30, y: 30, w: 340, h: 250, agents: ["channel-analyst", "topic-researcher"] },
+  { name: "Creative studio", c: "#b5523b", x: 430, y: 30, w: 340, h: 250, agents: ["script-writer", "video-maker"] },
+  { name: "Quality aur Social", c: "#4b6cb7", x: 830, y: 30, w: 340, h: 250, agents: ["quality-checker", "seo-packager"] },
+  { name: "Director cabin", c: "#34495e", x: 30, y: 420, w: 300, h: 250, agents: ["director"] },
+];
+const PANTRY = { x: 870, y: 420, w: 300, h: 250 }, TABLE = { x: 600, y: 545 };
+const SHORT = { director: "Director", "channel-analyst": "Analyst", "topic-researcher": "Topic", "script-writer": "Script", "video-maker": "Video", "quality-checker": "Quality", "seo-packager": "SEO" };
+const SHIRT = { director: "#34495e", "channel-analyst": "#2a8c82", "topic-researcher": "#7d8f2a", "script-writer": "#9b4d8f", "video-maker": "#b5523b", "quality-checker": "#4b6cb7", "seo-packager": "#5a8f4e" };
+const SEAT = {}, MEET = {}, REST = {};
+(function buildMap() {
+  let s = '<rect class="carpet" width="1200" height="700" rx="12"/>';
+  for (let x = 60; x < 1200; x += 60) s += `<line class="tiles" x1="${x}" y1="0" x2="${x}" y2="700"/>`;
+  for (let y = 60; y < 700; y += 60) s += `<line class="tiles" x1="0" y1="${y}" x2="1200" y2="${y}"/>`;
+  ROOMS.forEach((r, k) => {
+    s += `<rect class="room" x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="14"/><rect class="room-top" style="--rc:${r.c}" x="${r.x + 16}" y="${r.y + 16}" width="7" height="24" rx="3.5"/>`
+      + `<text class="room-name" x="${r.x + 32}" y="${r.y + 35}">${r.name}</text><text class="room-count" id="rc-${k}" x="${r.x + r.w - 16}" y="${r.y + 34}"></text>`;
+    r.agents.forEach((id, i) => {
+      const dx = r.x + r.w * (r.agents.length === 1 ? 0.5 : i ? 0.72 : 0.28), dy = r.y + 78;
+      SEAT[id] = { x: dx, y: dy + 96 };
+      s += `<rect class="dk" x="${dx - 62}" y="${dy}" width="124" height="50" rx="7"/><rect class="mon" id="mon-${id}" x="${dx - 24}" y="${dy + 8}" width="48" height="16" rx="3"/>`;
+    });
+  });
+  s += `<ellipse class="rug" cx="${TABLE.x}" cy="${TABLE.y}" rx="196" ry="142"/><ellipse class="tbl" cx="${TABLE.x}" cy="${TABLE.y}" rx="92" ry="52"/>`
+    + `<text class="tbl-text" x="${TABLE.x}" y="${TABLE.y - 2}">Meeting table</text><text class="tbl-text" x="${TABLE.x}" y="${TABLE.y + 16}">kaam ka len-den</text>`;
+  s += `<rect class="room" x="${PANTRY.x}" y="${PANTRY.y}" width="${PANTRY.w}" height="${PANTRY.h}" rx="14"/><rect class="room-top" style="--rc:#8b979b" x="${PANTRY.x + 16}" y="${PANTRY.y + 16}" width="7" height="24" rx="3.5"/>`
+    + `<text class="room-name" x="${PANTRY.x + 32}" y="${PANTRY.y + 35}">Pantry</text><text class="room-count" id="rc-pantry" x="${PANTRY.x + PANTRY.w - 16}" y="${PANTRY.y + 34}"></text>`
+    + `<rect class="sofa" x="${PANTRY.x + 20}" y="${PANTRY.y + 54}" width="150" height="24" rx="10"/><rect class="dk" x="${PANTRY.x + 196}" y="${PANTRY.y + 52}" width="84" height="28" rx="6"/><text class="hint" x="${PANTRY.x + 238}" y="${PANTRY.y + 71}">chai</text>`;
+  for (const [px, py] of [[400, 60], [800, 60], [400, 250], [800, 250], [370, 660], [830, 660]]) s += `<circle class="plant" cx="${px}" cy="${py}" r="13"/><circle class="plant" cx="${px + 9}" cy="${py - 9}" r="8"/>`;
+  AGENTS.forEach((a, i) => {
+    const ang = -Math.PI / 2 + i * 2 * Math.PI / AGENTS.length;
+    MEET[a.id] = { x: Math.round(TABLE.x + Math.cos(ang) * 140), y: Math.round(TABLE.y + Math.sin(ang) * 96) };
+    REST[a.id] = { x: PANTRY.x + 52 + (i % 4) * 66, y: PANTRY.y + 126 + Math.floor(i / 4) * 76 };
+    const p = REST[a.id];
+    s += `<g class="who s-idle" id="who-${a.id}" style="transform:translate(${p.x}px,${p.y}px)"><g class="bob"><ellipse class="shadow" cx="0" cy="17" rx="18" ry="6"/><circle class="ring" r="25"/>`
+      + `<ellipse class="torso" cx="0" cy="7" rx="16" ry="11" fill="${SHIRT[a.id]}"/><circle class="head" cx="0" cy="-5" r="9.5"/>`
+      + `<g class="dots"><circle cx="-8" cy="-34" r="3"/><circle cx="0" cy="-34" r="3"/><circle cx="8" cy="-34" r="3"/></g>`
+      + `<g class="flag"><circle cx="21" cy="-22" r="10"/><text x="21" y="-17.5"></text></g></g><text class="tag" y="43">${SHORT[a.id]}</text></g>`;
+  });
+  $("map").insertAdjacentHTML("beforeend", s);
+})();
+
+// ---- data: updates are documents in months/<YYYY-MM>/events, newest month and the one before
+let real = [], demo = null, schedule = "", connected = false;
+function normalise(raw, id) {
+  const ms = Date.parse(raw && raw.t);
+  if (!raw || !Number.isFinite(ms) || !AGENT_NAME[raw.agent]) return null;
+  return {
+    id, ms, agent: raw.agent, status: STATUS[raw.status] ? raw.status : "idle", text: clip(raw.text, 220),
+    run: clip(raw.run, 10) || istDate(new Date(ms)), topic: clip(raw.topic, 120), piece: clip(raw.piece, 60), stage: clip(raw.stage, 20),
+  };
+}
+function demoEvents() {
+  const now = Date.now(), run = istDate(new Date()), m = (n) => now - n * 60000;
+  const rows = [
+    [52, "director", "working", "Aaj ka run shuru kiya", {}],
+    [50, "channel-analyst", "working", "YouTube Studio se kal ke numbers padh raha hai", {}],
+    [50, "topic-researcher", "working", "Aaj ka panchang aur tyohar dekh raha hai", {}],
+    [44, "channel-analyst", "done", "Numbers mil gaye. Salah: pehle frame me chinh dikhe", {}],
+    [41, "topic-researcher", "done", "Vishay chuna: Ganesh ji, vighnaharta", { topic: "Ganesh ji · vighnaharta" }],
+    [40, "script-writer", "working", "Hook aur 5 line ki script likh raha hai", {}],
+    [33, "script-writer", "done", "Script tayyar, 34 shabd", {}],
+    [32, "video-maker", "working", "Awaaz bana li. Ab modak aur mooshak ka animation bana raha hai", { piece: "ganesh-short" }],
+    [2, "director", "working", "Video maker ka kaam dekh raha hai", { topic: "Ganesh ji · vighnaharta", piece: "ganesh-short" }],
+  ];
+  return rows.map(([n, agent, status, text, extra], i) => ({ id: "demo" + i, ms: m(n), agent, status, text, run, topic: "", piece: "", stage: "", ...extra }));
+}
+
+function render() {
+  const events = (demo || real).slice().sort((a, b) => b.ms - a.ms);
+  const today = istDate(new Date());
+  $("today-date").textContent = istLong(new Date());
+  $("demo-note").hidden = !demo;
+  $("demo-link").textContent = demo ? "Asli office dekhein" : "Namoona dekhein";
+  $("demo-link").setAttribute("href", demo ? "#office" : "#namoona");
+
+  // each desk shows its agent's newest update
+  const latest = {}, where = {}, said = [];
+  for (const e of events) if (!latest[e.agent]) latest[e.agent] = e;
+  for (const a of AGENTS) {
+    const e = latest[a.id], d = $("desk-" + a.id);
+    let st = "idle", label = STATUS.idle, say = "Abhi koi kaam nahi", when = "";
+    if (e) {
+      const isToday = e.run === today, old = Date.now() - e.ms > STALE_MS;
+      when = ago(e.ms);
+      if (e.status === "working" && old) { label = "Khabar purani hai"; say = "Aakhri khabar: " + e.text; }
+      else if (!isToday && e.status !== "error" && e.status !== "waiting") { say = "Pichhla kaam: " + e.text; }
+      else { st = e.status; label = STATUS[st]; say = e.text || label; }
+    }
+    d.className = "desk s-" + st + (a.id === "director" ? " cabin" : "");
+    d.querySelector(".pill").textContent = label;
+    d.querySelector(".badge").textContent = BADGE[st] || "";
+    d.querySelector(".saying").textContent = say;
+    const t = d.querySelector("time"); t.textContent = when; if (e) t.dateTime = new Date(e.ms).toISOString(); else t.removeAttribute("datetime");
+    // the same state on the floor plan: where the person stands, and the screen on their desk
+    where[a.id] = st; said.push(a.name + ": " + label);
+    const w = $("who-" + a.id), spot = (st === "working" || st === "error" || st === "waiting" ? SEAT : st === "done" ? MEET : REST)[a.id];
+    w.setAttribute("class", "who s-" + st); w.style.transform = `translate(${spot.x}px,${spot.y}px)`;
+    w.querySelector(".flag text").textContent = BADGE[st] || "";
+    $("mon-" + a.id).setAttribute("class", "mon" + (st === "working" ? " on" : ""));
+  }
+  ROOMS.forEach((r, k) => {
+    const busy = r.agents.filter((id) => where[id] === "working").length;
+    $("rc-" + k).textContent = r.agents.length + " log" + (busy ? " · " + busy + " kaam par" : "");
+  });
+  $("rc-pantry").textContent = AGENTS.filter((a) => where[a.id] === "idle").length + " khaali";
+  $("map-desc").textContent = "Office ka naksha. " + said.join(". ") + ".";
+
+  // the count tiles: only what the updates themselves show
+  const month = today.slice(0, 7), doneMonth = events.filter((e) => e.status === "done" && e.run.slice(0, 7) === month);
+  $("st-now").textContent = AGENTS.filter((a) => where[a.id] === "working").length;
+  $("st-today").textContent = doneMonth.filter((e) => e.run === today).length;
+  $("st-month").textContent = doneMonth.length;
+  $("st-shorts").textContent = new Set(doneMonth.filter((e) => e.agent === "seo-packager").map((e) => e.run)).size;
+
+  // the wall board: today's run
+  const run = events.filter((e) => e.run === today);
+  const withTopic = run.find((e) => e.topic), withPiece = run.find((e) => e.piece);
+  const dirStage = (run.find((e) => e.agent === "director" && e.stage) || {}).stage || "";
+  $("run-title").textContent = withTopic ? withTopic.topic : run.length ? "Vishay chuna ja raha hai" : "Aaj abhi kaam shuru nahi hua";
+  $("run-sub").textContent = withPiece ? "Video ka naam: " + withPiece.piece : "";
+  const stepState = (key) => {
+    if (key === "approve") return dirStage === "approval" ? "need" : dirStage === "uploading" || dirStage === "uploaded" ? "done" : "";
+    if (key === "upload") return dirStage === "uploading" ? "active" : dirStage === "uploaded" ? "done" : "";
+    const e = run.find((x) => x.agent === key);
+    if (!e) return "";
+    return e.status === "done" ? "done" : e.status === "error" ? "error" : e.status === "working" && Date.now() - e.ms <= STALE_MS ? "active" : e.status === "waiting" ? "need" : "";
+  };
+  const STEP_WORD = { "": "baaki", done: "ho gaya", active: "chal raha hai", need: "aapki zaroorat", error: "atak gaya" };
+  for (const s of STEPS) { const li = $("step-" + s.key), v = stepState(s.key); li.className = v; li.querySelector("small").textContent = STEP_WORD[v]; }
+  const need = $("need-note");
+  if (dirStage === "approval") { need.hidden = false; need.textContent = "Video tayyar hai. Upload ke liye Claude me \"haan, upload karo\" likhiye."; }
+  else need.hidden = true;
+  $("sched").hidden = !schedule; $("sched").textContent = schedule ? "Agla run: " + schedule : "";
+
+  // notice board: the newest 30 updates
+  const feed = $("feed"), rows = events.slice(0, 30);
+  $("feed-empty").hidden = rows.length > 0; feed.hidden = rows.length === 0;
+  feed.replaceChildren(...rows.map((e) => {
+    const li = el("li", "s-" + e.status), box = el("div"), head = el("div");
+    head.append(el("span", "who", AGENT_NAME[e.agent]), document.createTextNode(" "), el("span", "when", (e.run === today ? "" : istDay(new Date(e.ms)) + ", ") + istClock(new Date(e.ms))));
+    box.append(head, el("div", "what", e.text || STATUS[e.status]));
+    li.append(box); return li;
+  }));
+}
+
+function setConn(cls, text) { $("conn").className = "conn " + cls; $("conn-text").textContent = text; }
+function syncHash() { demo = location.hash === "#namoona" ? demoEvents() : null; render(); }
+addEventListener("hashchange", syncHash);
+syncHash();
+setInterval(render, 30000);          // keeps "5 min pehle" and the stale check current; writes nothing
+
+// ---- live data: events.json on the repo's "data" branch. Read through the GitHub API (fresh within about a minute);
+// if that is refused (too many requests), fall back to the raw file, which can lag about five minutes.
+const REPO = "iampraveensingh/team-office";
+const SOURCES = [
+  { url: "https://api.github.com/repos/" + REPO + "/contents/events.json?ref=data", headers: { Accept: "application/vnd.github.raw+json" }, note: "Live" },
+  { url: "https://raw.githubusercontent.com/" + REPO + "/data/events.json", headers: {}, note: "Live (5 min tak der se)" },
+];
+async function pull() {
+  for (const src of SOURCES) {
+    try {
+      const res = await fetch(src.url, { headers: src.headers });
+      if (!res.ok) continue;
+      const body = await res.json();
+      const list = Array.isArray(body.events) ? body.events : [];
+      real = list.map((raw, k) => normalise(raw, "e" + k)).filter(Boolean);
+      schedule = clip(body.schedule, 120);
+      connected = true; setConn("live", src.note); render();
+      return;
+    } catch (err) { /* try the next source */ }
+  }
+  setConn(connected ? "warn" : "down", connected ? "Nayi khabar nahi mil pa rahi" : "Data nahi mil paya");
+}
+pull();
+setInterval(() => { if (!document.hidden) pull(); }, 60000);
+addEventListener("visibilitychange", () => { if (!document.hidden) pull(); });
+</script>
+</body>
+</html>
