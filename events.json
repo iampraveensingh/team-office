@@ -140,6 +140,14 @@
    "text": "Kahani wala short ban gaya: 42 second, 9 MB",
    "run": "2026-12-22",
    "piece": "mahadev-kirat"
+  },
+  {
+   "t": "2026-12-22T20:48:21+05:30",
+   "agent": "quality-checker",
+   "status": "working",
+   "text": "Kahani wale short ke frame, awaaz aur file jaanch raha hai",
+   "run": "2026-12-22",
+   "piece": "mahadev-kirat"
   }
  ]
 }
