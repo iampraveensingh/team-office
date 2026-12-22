@@ -9,8 +9,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* Layout idea: a wall board on top (today's short, 8 steps), then the office floor:
-   the director's cabin across the top and six desks in a grid; the notice board sits beside the floor on wide screens. */
+/* Layout idea: the channel's numbers first (subscribers, views, the distance to monetization), then a wall board
+   (today's short, 8 steps), then the office floor: the director's cabin across the top and six desks in a grid, the
+   notice board beside it on wide screens. Below the floor: the shorts' report card, what the team learned, the next 7 days. */
 :root {
   --floor: #eef1ec;
   --surface: #ffffff;
@@ -198,6 +199,61 @@ a:focus-visible, .feed ol:focus-visible { outline: 3px solid var(--accent); outl
 .map .who.s-working .dots circle:nth-child(2) { animation-delay: 0.15s; } .map .who.s-working .dots circle:nth-child(3) { animation-delay: 0.3s; }
 .map .who.s-working .bob { animation: nod 1.2s ease-in-out infinite; }
 
+/* ---- the red bell: something is stuck */
+.alert { background: color-mix(in srgb, var(--bad) var(--tint), var(--surface)); border: 1px solid var(--bad); border-radius: 12px; padding: 10px 14px; font-size: 15px; font-weight: 500; display: flex; gap: 10px; align-items: flex-start; }
+.alert[hidden] { display: none; }
+.alert .bell { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--bad); color: var(--surface); font: 700 17px/26px var(--display); text-align: center; animation: pulse 1.6s infinite; }
+.alert ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; min-width: 0; overflow-wrap: anywhere; }
+
+/* ---- panels below and above the floor: channel numbers, report card, lessons, calendar */
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.panel-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.panel-head h2 { font-size: 20px; }
+.panel-head span { color: var(--muted); font-size: 13px; }
+.chan { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.7fr); gap: 12px; align-items: stretch; }
+.chan .tile small { display: block; margin: 0; min-height: 20px; }
+.chan .tile small.up { color: var(--ok); font-weight: 600; } .chan .tile small.dn { color: var(--bad); font-weight: 600; }
+.meter-card { border: 1px solid var(--line); border-bottom: 4px solid var(--ok); border-radius: 12px; padding: 10px 14px 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.meter-card h3 { font-size: 16px; }
+.meter .row { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; flex-wrap: wrap; }
+.meter .row b { font-variant-numeric: tabular-nums; }
+.meter .bar { height: 12px; border-radius: 6px; background: var(--line); overflow: hidden; margin: 4px 0 2px; }
+.meter .bar i { display: block; height: 100%; width: 0; border-radius: 6px; background: var(--ok); transition: width 0.8s; }
+.meter small { color: var(--muted); font-size: 13px; }
+
+.today-row { display: flex; gap: 14px; align-items: center; }
+.today-row img { width: 72px; height: 128px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); flex: none; background: var(--wall); }
+.today-row img[hidden] { display: none; }
+#run-name { font-size: 15px; overflow-wrap: anywhere; }
+
+.tbl-scroll { overflow-x: auto; }
+table.rep { width: 100%; min-width: 760px; border-collapse: collapse; font-size: 14px; }
+.rep th { text-align: left; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 600; padding: 6px 10px; border-bottom: 2px solid var(--line); white-space: nowrap; }
+.rep td { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.rep tr:last-child td { border-bottom: 0; }
+.rep td.n { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 600; }
+.rep td.dim { color: var(--muted); font-weight: 400; }
+.rep .nm { font-weight: 600; } .rep .sub { display: block; color: var(--muted); font-size: 13px; }
+.rep .les { min-width: 200px; color: var(--muted); }
+.rep tr.best td { background: color-mix(in srgb, var(--ok) 9%, transparent); }
+.rep .star { color: var(--ok); font-weight: 700; }
+
+.two { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.learn { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.learn div { border-left: 4px solid var(--c); padding-left: 10px; min-width: 0; }
+.learn h3 { font-size: 15px; color: var(--c); }
+.learn ul { margin: 6px 0 0; padding-left: 16px; font-size: 14px; display: flex; flex-direction: column; gap: 5px; overflow-wrap: anywhere; }
+.days { display: flex; flex-direction: column; gap: 6px; }
+.day { border: 1px solid var(--line); border-radius: 10px; padding: 7px 12px; font-size: 14px; min-width: 0; display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 10px; align-items: center; }
+.day > span { display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
+.day.is-today { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) var(--tint), transparent); }
+.day.has-fest { background: color-mix(in srgb, var(--busy) 12%, transparent); border-color: var(--busy); }
+.day b { font: 700 16px/1.2 var(--display); } .day .dt { color: var(--muted); font-size: 12px; }
+.day .god { font-weight: 600; } .day .fest { color: var(--busy); font-weight: 600; font-size: 13px; } .day .prep { color: var(--muted); font-size: 13px; }
+.week ul { margin: 0; padding-left: 18px; font-size: 14px; display: flex; flex-direction: column; gap: 5px; }
+@media (max-width: 980px) { .chan { grid-template-columns: repeat(3, minmax(0, 1fr)); } .meter-card { grid-column: 1 / -1; } .two { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 620px) { .chan { grid-template-columns: minmax(0, 1fr); } .learn { grid-template-columns: minmax(0, 1fr); } }
+
 @keyframes hop { 30% { transform: translateY(-4px); } 60%, 100% { transform: none; } }
 @keyframes pulse { 50% { opacity: 0.45; } }
 @keyframes type { 0% { transform: scaleX(0.15); } 60%, 100% { transform: scaleX(1); } }
@@ -229,6 +285,21 @@ a:focus-visible, .feed ol:focus-visible { outline: 3px solid var(--accent); outl
 
   <p class="note" id="demo-note" hidden>Ye namoona hai, asli kaam nahi. Asli office dekhne ke liye neeche "Asli office dekhein" dabaiye.</p>
   <p class="note" id="need-note" hidden></p>
+  <div class="alert" id="alert" role="alert" hidden><span class="bell" aria-hidden="true">!</span><ul id="alert-list"></ul></div>
+
+  <section class="panel" aria-labelledby="chan-h">
+    <div class="panel-head"><h2 id="chan-h">Channel ka haal</h2><span id="chan-when"></span></div>
+    <div class="chan">
+      <div class="tile" style="--tc: var(--bad)"><span class="k">Subscribers</span><b id="ch-subs">—</b><small id="ch-subs-d"></small></div>
+      <div class="tile" style="--tc: var(--accent)"><span class="k">7 din ke views</span><b id="ch-v7">—</b><small id="ch-v7-d"></small></div>
+      <div class="tile" style="--tc: var(--wait)"><span class="k">90 din ke Shorts views</span><b id="ch-s90">—</b><small id="ch-s90-d"></small></div>
+      <div class="meter-card">
+        <h3>Kamai shuru hone me kitna baaki</h3>
+        <div class="meter"><div class="row"><span>Subscribers</span><b id="m-subs-t">— / 500</b></div><div class="bar" id="m-subs-bar" role="progressbar" aria-label="Subscribers ka lakshya" aria-valuemin="0" aria-valuemax="100"><i id="m-subs"></i></div><small id="m-subs-n"></small></div>
+        <div class="meter"><div class="row"><span>Shorts views (90 din me)</span><b id="m-views-t">— / 30 lakh</b></div><div class="bar" id="m-views-bar" role="progressbar" aria-label="Shorts views ka lakshya" aria-valuemin="0" aria-valuemax="100"><i id="m-views"></i></div><small id="m-views-n"></small></div>
+      </div>
+    </div>
+  </section>
 
   <section class="stats" aria-label="Ginti">
     <div class="tile" style="--tc: var(--busy)"><span class="k">Abhi kaam par</span><b id="st-now">0</b><small>agent</small></div>
@@ -242,9 +313,13 @@ a:focus-visible, .feed ol:focus-visible { outline: 3px solid var(--accent); outl
       <h2 id="board-h">Aaj ka short</h2>
       <span id="today-date"></span>
     </div>
-    <div>
-      <p id="run-title">Aaj abhi kaam shuru nahi hua</p>
-      <p id="run-sub"></p>
+    <div class="today-row">
+      <img id="today-img" alt="Aaj ke short ki tasveer" width="72" height="128" hidden>
+      <div>
+        <p id="run-title">Aaj abhi kaam shuru nahi hua</p>
+        <p id="run-name"></p>
+        <p id="run-sub"></p>
+      </div>
     </div>
     <ol class="steps" id="steps"></ol>
     <p class="sched" id="sched" hidden></p>
@@ -273,8 +348,36 @@ a:focus-visible, .feed ol:focus-visible { outline: 3px solid var(--accent); outl
     </section>
   </div>
 
+  <section class="panel" aria-labelledby="rep-h">
+    <div class="panel-head"><h2 id="rep-h">Shorts ka report card</h2><span>naya sabse upar · hara = sabse zyada views</span></div>
+    <div class="tbl-scroll" tabindex="0" aria-label="Shorts ka report card, daayein khiskaya ja sakta hai">
+      <table class="rep">
+        <thead><tr><th>Tareekh</th><th>Short</th><th>Kab daala</th><th>Views 24 ghante</th><th>Views 7 din</th><th>Kitne ruke</th><th>Likes</th><th>Naye subs</th><th>Seekh</th></tr></thead>
+        <tbody id="rep-body"></tbody>
+      </table>
+    </div>
+    <p class="empty" id="rep-empty" hidden>Abhi koi short darj nahi hai.</p>
+  </section>
+
+  <div class="two">
+    <section class="panel" aria-labelledby="learn-h">
+      <div class="panel-head"><h2 id="learn-h">Team ne kya seekha</h2><span>asli numbers se</span></div>
+      <div class="learn">
+        <div style="--c: var(--ok)"><h3>Chal raha hai</h3><ul id="ls-works"></ul></div>
+        <div style="--c: var(--bad)"><h3>Nahi chal raha</h3><ul id="ls-fails"></ul></div>
+        <div style="--c: var(--accent)"><h3>Agli baar aazmana hai</h3><ul id="ls-next"></ul></div>
+      </div>
+      <div class="week" id="week" hidden><h3 id="week-h" style="font-size:15px;margin-bottom:6px"></h3><ul id="week-list"></ul></div>
+    </section>
+    <section class="panel" aria-labelledby="cal-h">
+      <div class="panel-head"><h2 id="cal-h">Agle 7 din</h2><span>kis din kaun se bhagwan</span></div>
+      <div class="days" id="days"></div>
+      <p class="empty" id="cal-note"></p>
+    </section>
+  </div>
+
   <footer class="foot">
-    <span id="foot-info">Ye page team ke director ki likhi khabron se chalta hai. Nayi khabar lagbhag 1 minute me dikhti hai. Samay IST me hai.</span>
+    <span id="foot-info">Ye page team ke director ki likhi khabron se chalta hai. Nayi khabar lagbhag 1 minute me dikhti hai, channel ke numbers din me ek-do baar badalte hain. Samay IST me hai.</span>
     <a href="#namoona" id="demo-link">Namoona dekhein</a>
   </footer>
 </div>
@@ -301,6 +404,7 @@ const STEPS = [
 const STATUS = { working: "Kaam kar raha hai", done: "Kaam poora", waiting: "Aapka intezaar", error: "Atak gaya", idle: "Khaali" };
 const BADGE = { done: "✓", waiting: "?", error: "!" };
 const STALE_MS = 3 * 3600 * 1000;      // a "working" update older than this is no longer trusted
+const STUCK_MS = 45 * 60 * 1000;       // a "working" update this old rings the red bell
 const IST = "Asia/Kolkata";
 
 const $ = (id) => document.getElementById(id);
@@ -385,8 +489,115 @@ const SEAT = {}, MEET = {}, REST = {};
   $("map").insertAdjacentHTML("beforeend", s);
 })();
 
-// ---- data: updates are documents in months/<YYYY-MM>/events, newest month and the one before
-let real = [], demo = null, schedule = "", connected = false;
+// ---- data: the updates (events.json) and the channel board (board.json), both on the repo's "data" branch
+let real = [], demo = null, schedule = "", connected = false, board = null;
+const REPO = "iampraveensingh/team-office";
+const numOrNull = (v) => (typeof v === "number" && Number.isFinite(v) ? v : null);
+const isDate = (v) => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v);
+function normaliseBoard(raw) {
+  if (!raw || typeof raw !== "object") return null;
+  const arr = (v) => (Array.isArray(v) ? v : []), texts = (v) => arr(v).map((x) => clip(x, 170)).filter(Boolean).slice(0, 6);
+  const L = raw.lessons || {}, T = raw.today, G = raw.goal || {}, Wk = raw.weekly;
+  return {
+    updated: Date.parse(raw.updated) || 0,
+    goal: { subs: numOrNull(G.subs) || 500, shortsViews: numOrNull(G.shortsViews) || 3000000 },
+    channel: arr(raw.channel).filter((c) => c && isDate(c.date)).map((c) => ({ date: c.date, subs: numOrNull(c.subs), views7: numOrNull(c.views7), shorts90: numOrNull(c.shorts90) })),
+    shorts: arr(raw.shorts).filter((x) => x && isDate(x.date)).map((x) => ({ date: x.date, name: clip(x.name, 60), topic: clip(x.topic, 60), style: clip(x.style, 40), at: clip(x.at, 40), v24: clip(x.v24, 24), v24n: numOrNull(x.v24n), v7: clip(x.v7, 24), stay: clip(x.stay, 12), likes: clip(x.likes, 12), subs: clip(x.subs, 12), lesson: clip(x.lesson, 210) })),
+    lessons: { works: texts(L.works), fails: texts(L.fails), next: texts(L.next) },
+    weekdays: arr(raw.weekdays).slice(0, 7).map((x) => clip(x, 60)),
+    festivals: arr(raw.festivals).filter((f) => f && isDate(f.date)).map((f) => ({ date: f.date, name: clip(f.name, 60) })),
+    weekly: Wk && isDate(Wk.date) ? { date: Wk.date, points: texts(Wk.points) } : null,
+    today: T && isDate(T.date) && /^[a-z0-9][a-z0-9-]{0,58}$/.test(T.name || "") ? { date: T.date, name: T.name, title: clip(T.title, 120), thumb: T.thumb === "thumbs/" + T.name + ".jpg" } : null,
+  };
+}
+function demoBoard() {
+  const d = (n) => istDate(new Date(Date.now() - n * 86400000));
+  return normaliseBoard({
+    updated: new Date().toISOString(), goal: { subs: 500, shortsViews: 3000000 },
+    channel: [{ date: d(7), subs: 431, views7: 9800, shorts90: 61000 }, { date: d(0), subs: 468, views7: 14200, shorts90: 74500 }],
+    shorts: [
+      { date: d(3), name: "mahadev-short", topic: "Mahadev", style: "flowfield", at: "Som 17:52", v24: "1.4K", v24n: 1400, v7: "3.1K", stay: "53.7", likes: "102", subs: "+10", lesson: "Shaam ka samay accha raha." },
+      { date: d(2), name: "hanuman-short", topic: "Hanuman ji", style: "flowfield", at: "Mangal 10:55", v24: "640", v24n: 640, v7: "—", stay: "58.2", likes: "51", subs: "+4", lesson: "Subah ka upload shaam se kamzor." },
+      { date: d(1), name: "ganesh-painting", topic: "Ganesh ji", style: "painting", at: "Budh 18:02", v24: "2.2K", v24n: 2200, v7: "—", stay: "66.0", likes: "170", subs: "+19", lesson: "Painting wala tareeka zyada rokta hai." },
+    ],
+    lessons: { works: ["Shaam 6 baje ka upload", "Pehle frame me bhagwan ka chitra"], fails: ["Subah ka upload", "Lambi video"], next: ["Do hook likh kar behtar wala chunna"] },
+    weekdays: ["Surya Dev", "Mahadev", "Hanuman ji", "Ganesh ji", "Vishnu ji", "Lakshmi ji", "Shani Dev"],
+    festivals: [{ date: istDate(new Date(Date.now() + 3 * 86400000)), name: "Ekadashi (namoona)" }],
+    weekly: { date: d(1), points: ["Is hafte 5 short gaye, sabse accha Ganesh ji wala.", "Agle hafte: har short shaam 6 baje."] },
+    today: null,
+  });
+}
+const fmtN = (n) => (n == null ? "—" : n.toLocaleString("en-IN"));
+const bigN = (n) => (n >= 100000 ? (n / 100000).toFixed(n % 100000 ? 1 : 0) + " lakh" : fmtN(n));
+const DAY_NAME = ["Ravi", "Som", "Mangal", "Budh", "Guru", "Shukra", "Shani"];
+function fillList(id, items, emptyText) {
+  $(id).replaceChildren(...(items.length ? items : [emptyText]).map((t) => el("li", items.length ? null : "empty", t)));
+}
+function meter(key, have, goal, unit) {
+  const pct = have == null ? 0 : Math.min(100, (have / goal) * 100);
+  $("m-" + key).style.width = pct + "%"; $("m-" + key + "-bar").setAttribute("aria-valuenow", String(Math.round(pct)));
+  $("m-" + key + "-t").textContent = (have == null ? "—" : bigN(have)) + " / " + bigN(goal);
+  $("m-" + key + "-n").textContent = have == null ? "Ye number abhi nahi aaya" : have >= goal ? "Ye lakshya poora ho gaya ✓" : bigN(goal - have) + " " + unit + " aur chahiye (" + (pct < 10 ? pct.toFixed(1) : Math.round(pct)) + "% ho gaya)";
+}
+function delta(id, cur, prev, prevDate) {
+  const e = $(id); e.className = "";
+  if (cur == null || prev == null) { e.textContent = ""; return; }
+  const d = cur - prev; e.className = d > 0 ? "up" : d < 0 ? "dn" : "";
+  e.textContent = (d > 0 ? "+" : "") + fmtN(d) + " · " + istDay(new Date(prevDate + "T12:00:00+05:30")) + " se";
+}
+function renderBoard(today) {
+  const b = demo ? demoBoard() : board;
+  const ch = b ? b.channel : [], last = ch[ch.length - 1] || {}, lastWith = (k) => { for (let i = ch.length - 2; i >= 0; i--) if (ch[i][k] != null) return ch[i]; return null; };
+  $("chan-when").textContent = !b ? "Numbers abhi nahi aaye" : last.date ? "Numbers " + istDay(new Date(last.date + "T12:00:00+05:30")) + " ke hain" : "Numbers abhi nahi aaye";
+  $("ch-subs").textContent = fmtN(last.subs ?? null); $("ch-v7").textContent = fmtN(last.views7 ?? null); $("ch-s90").textContent = fmtN(last.shorts90 ?? null);
+  const ps = lastWith("subs"), pv = lastWith("views7");
+  delta("ch-subs-d", last.subs ?? null, ps && ps.subs, ps && ps.date); delta("ch-v7-d", last.views7 ?? null, pv && pv.views7, pv && pv.date);
+  if (last.views7 == null) $("ch-v7-d").textContent = "analyst ke agle run me aayega";
+  $("ch-s90-d").textContent = last.shorts90 == null ? "analyst ke agle run me aayega" : "";
+  const goal = b ? b.goal : { subs: 500, shortsViews: 3000000 };
+  meter("subs", last.subs ?? null, goal.subs, "subscriber"); meter("views", last.shorts90 ?? null, goal.shortsViews, "views");
+
+  // today's short: its picture and title, once the team has made it
+  const t = b && b.today && b.today.date === today ? b.today : null, img = $("today-img");
+  $("run-name").textContent = t && t.title ? "Title: " + t.title : "";
+  if (t && t.thumb) { const src = "https://raw.githubusercontent.com/" + REPO + "/data/thumbs/" + t.name + ".jpg"; if (img.dataset.src !== src) { img.dataset.src = src; img.src = src; } img.hidden = false; }
+  else { img.hidden = true; }
+
+  // report card: newest first; the row with the most 24-hour views is marked
+  const rows = b ? b.shorts.slice().reverse() : [], top = Math.max(0, ...rows.map((r) => r.v24n || 0));
+  $("rep-empty").hidden = rows.length > 0;
+  $("rep-body").replaceChildren(...rows.map((r) => {
+    const tr = el("tr", top > 0 && r.v24n === top ? "best" : ""), nm = el("td"), dash = (v) => !v || v === "—";
+    nm.append(el("span", "nm", r.topic || r.name), el("span", "sub", r.name + (r.style ? " · " + r.style : "")));
+    const numCell = (v, suffix) => el("td", "n" + (dash(v) ? " dim" : ""), dash(v) ? "abhi nahi" : v + (suffix || ""));
+    const v24 = numCell(r.v24); if (top > 0 && r.v24n === top) v24.append(el("span", "star", " ★"));
+    tr.append(el("td", "n", istDay(new Date(r.date + "T12:00:00+05:30"))), nm, el("td", null, r.at || "—"), v24, numCell(r.v7), numCell(r.stay, "%"), numCell(r.likes), numCell(r.subs), el("td", "les", r.lesson));
+    return tr;
+  }));
+
+  // lessons and the weekly report
+  const L = b ? b.lessons : { works: [], fails: [], next: [] };
+  fillList("ls-works", L.works, "Abhi kuch darj nahi"); fillList("ls-fails", L.fails, "Abhi kuch darj nahi"); fillList("ls-next", L.next, "Abhi kuch darj nahi");
+  const wk = b && b.weekly && b.weekly.points.length ? b.weekly : null;
+  $("week").hidden = !wk;
+  if (wk) { $("week-h").textContent = "Hafte ki report · " + istDay(new Date(wk.date + "T12:00:00+05:30")); fillList("week-list", wk.points, ""); }
+
+  // the next 7 days: the weekday's deity, and any festival the researcher has confirmed
+  const fest = b ? b.festivals : [], wd = b ? b.weekdays : [], cells = [];
+  for (let i = 0; i < 7; i++) {
+    const ds = istDate(new Date(Date.now() + i * 86400000)), noon = new Date(ds + "T12:00:00+05:30"), f = fest.find((x) => x.date === ds);
+    const soon = !f && fest.find((x) => { const gap = Math.round((Date.parse(x.date + "T12:00:00+05:30") - noon.getTime()) / 86400000); return gap === 1 || gap === 2; });
+    const c = el("div", "day" + (i === 0 ? " is-today" : "") + (f ? " has-fest" : ""));
+    const when = el("span"), what = el("span");
+    when.append(el("b", null, i === 0 ? "Aaj" : DAY_NAME[noon.getUTCDay()] + "var"), el("span", "dt", istDay(noon)));
+    what.append(el("span", "god", wd[noon.getUTCDay()] || "—"));
+    if (f) what.append(el("span", "fest", "Tyohar: " + f.name)); else if (soon) what.append(el("span", "prep", "tyohar ki tayyari: " + soon.name));
+    c.append(when, what);
+    cells.push(c);
+  }
+  $("days").replaceChildren(...cells);
+  $("cal-note").textContent = fest.length ? "Narangi din = tyohar. Tyohar ka short 2 din pehle se tayyar hota hai." : "Tyohar abhi darj nahi hain. Topic researcher har run me do jagah se jaanch kar yahan jodta hai.";
+}
 function normalise(raw, id) {
   const ms = Date.parse(raw && raw.t);
   if (!raw || !Number.isFinite(ms) || !AGENT_NAME[raw.agent]) return null;
@@ -420,7 +631,7 @@ function render() {
   $("demo-link").setAttribute("href", demo ? "#office" : "#namoona");
 
   // each desk shows its agent's newest update
-  const latest = {}, where = {}, said = [];
+  const latest = {}, where = {}, said = [], alerts = [];
   for (const e of events) if (!latest[e.agent]) latest[e.agent] = e;
   for (const a of AGENTS) {
     const e = latest[a.id], d = $("desk-" + a.id);
@@ -431,6 +642,9 @@ function render() {
       if (e.status === "working" && old) { label = "Khabar purani hai"; say = "Aakhri khabar: " + e.text; }
       else if (!isToday && e.status !== "error" && e.status !== "waiting") { say = "Pichhla kaam: " + e.text; }
       else { st = e.status; label = STATUS[st]; say = e.text || label; }
+      // the red bell: stuck today, or one "working" update with nothing after it for a long time
+      if (isToday && e.status === "error") alerts.push(a.name + " atak gaya: " + (e.text || "wajah nahi likhi"));
+      else if (isToday && e.status === "working" && !old && Date.now() - e.ms > STUCK_MS) alerts.push(a.name + " " + Math.round((Date.now() - e.ms) / 60000) + " minute se ek hi kaam par hai. Ho sakta hai atak gaya ho.");
     }
     d.className = "desk s-" + st + (a.id === "director" ? " cabin" : "");
     d.querySelector(".pill").textContent = label;
@@ -478,6 +692,15 @@ function render() {
   else need.hidden = true;
   $("sched").hidden = !schedule; $("sched").textContent = schedule ? "Agla run: " + schedule : "";
 
+  // the red bell also rings when the morning run has not started by 10:30
+  if (!demo && connected && /9 baje/.test(schedule) && !run.length) {
+    const hm = new Intl.DateTimeFormat("en-GB", { timeZone: IST, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date());
+    if (hm >= "10:30") alerts.push("Aaj subah 9 baje ka run abhi tak shuru nahi hua. Laptop ya Claude app band ho sakta hai.");
+  }
+  $("alert").hidden = alerts.length === 0;
+  $("alert-list").replaceChildren(...alerts.map((t) => el("li", null, t)));
+  renderBoard(today);
+
   // notice board: the newest 30 updates
   const feed = $("feed"), rows = events.slice(0, 30);
   $("feed-empty").hidden = rows.length > 0; feed.hidden = rows.length === 0;
@@ -495,27 +718,35 @@ addEventListener("hashchange", syncHash);
 syncHash();
 setInterval(render, 30000);          // keeps "5 min pehle" and the stale check current; writes nothing
 
-// ---- live data: events.json on the repo's "data" branch. Read through the GitHub API (fresh within about a minute);
-// if that is refused (too many requests), fall back to the raw file, which can lag about five minutes.
-const REPO = "iampraveensingh/team-office";
-const SOURCES = [
-  { url: "https://api.github.com/repos/" + REPO + "/contents/events.json?ref=data", headers: { Accept: "application/vnd.github.raw+json" }, note: "Live" },
-  { url: "https://raw.githubusercontent.com/" + REPO + "/data/events.json", headers: {}, note: "Live (5 min tak der se)" },
+// ---- live data: events.json and board.json on the repo's "data" branch. Read through the GitHub API (fresh within
+// about a minute); if that is refused (too many requests), fall back to the raw file, which can lag about five minutes.
+const sources = (file) => [
+  { url: "https://api.github.com/repos/" + REPO + "/contents/" + file + "?ref=data", headers: { Accept: "application/vnd.github.raw+json" }, note: "Live" },
+  { url: "https://raw.githubusercontent.com/" + REPO + "/data/" + file, headers: {}, note: "Live (5 min tak der se)" },
 ];
-async function pull() {
-  for (const src of SOURCES) {
+async function getJson(file) {
+  for (const src of sources(file)) {
     try {
       const res = await fetch(src.url, { headers: src.headers });
+      if (res.status === 404) return { body: null, note: src.note };
       if (!res.ok) continue;
-      const body = await res.json();
-      const list = Array.isArray(body.events) ? body.events : [];
-      real = list.map((raw, k) => normalise(raw, "e" + k)).filter(Boolean);
-      schedule = clip(body.schedule, 120);
-      connected = true; setConn("live", src.note); render();
-      return;
+      return { body: await res.json(), note: src.note };
     } catch (err) { /* try the next source */ }
   }
-  setConn(connected ? "warn" : "down", connected ? "Nayi khabar nahi mil pa rahi" : "Data nahi mil paya");
+  return null;
+}
+let pulls = 0;
+async function pull() {
+  const ev = await getJson("events.json");
+  if (ev && ev.body) {
+    const list = Array.isArray(ev.body.events) ? ev.body.events : [];
+    real = list.map((raw, k) => normalise(raw, "e" + k)).filter(Boolean);
+    schedule = clip(ev.body.schedule, 120);
+    connected = true; setConn("live", ev.note);
+  } else setConn(connected ? "warn" : "down", connected ? "Nayi khabar nahi mil pa rahi" : "Data nahi mil paya");
+  // the channel board changes a few times a day at most: read it on the first pull and then every fifth one
+  if (pulls++ % 5 === 0) { const bd = await getJson("board.json"); if (bd && bd.body) board = normaliseBoard(bd.body); }
+  render();
 }
 pull();
 setInterval(() => { if (!document.hidden) pull(); }, 60000);
