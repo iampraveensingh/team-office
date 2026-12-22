@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* Layout idea: the channel's numbers first (subscribers, views, the distance to monetization), then a wall board
-   (today's short, 8 steps), then the office floor: the director's cabin across the top and six desks in a grid, the
+   (today's short, 8 steps), then the office floor: the director's cabin across the top and seven desks in a grid, the
    notice board beside it on wide screens. Below the floor: the shorts' report card, what the team learned, the next 7 days. */
 :root {
   --floor: #eef1ec;
@@ -389,6 +389,7 @@ const AGENTS = [
   { id: "director", name: "Director", job: "Sabko kaam deta hai aur aapse haan leta hai" },
   { id: "channel-analyst", name: "Analyst", job: "YouTube ke asli numbers padhta hai" },
   { id: "topic-researcher", name: "Topic researcher", job: "Aaj ka vishay chunta hai" },
+  { id: "trend-researcher", name: "Trend researcher", job: "Bade bhakti channels se naye idea aur kahani lata hai" },
   { id: "script-writer", name: "Script writer", job: "Hindi script likhta hai" },
   { id: "video-maker", name: "Video maker", job: "Awaaz, animation aur video banata hai" },
   { id: "quality-checker", name: "Quality checker", job: "Video ki jaanch karta hai" },
@@ -448,14 +449,14 @@ function deskEl(a) {
 // ---- the floor plan (viewBox 1200x700): three rooms, the director's cabin, a meeting table and a pantry.
 // Where a person stands says what they are doing: own desk = working, meeting table = handed the work over, pantry = free.
 const ROOMS = [
-  { name: "Research", c: "#2a8c82", x: 30, y: 30, w: 340, h: 250, agents: ["channel-analyst", "topic-researcher"] },
+  { name: "Research", c: "#2a8c82", x: 30, y: 30, w: 340, h: 250, agents: ["channel-analyst", "topic-researcher", "trend-researcher"] },
   { name: "Creative studio", c: "#b5523b", x: 430, y: 30, w: 340, h: 250, agents: ["script-writer", "video-maker"] },
   { name: "Quality aur Social", c: "#4b6cb7", x: 830, y: 30, w: 340, h: 250, agents: ["quality-checker", "seo-packager"] },
   { name: "Director cabin", c: "#34495e", x: 30, y: 420, w: 300, h: 250, agents: ["director"] },
 ];
 const PANTRY = { x: 870, y: 420, w: 300, h: 250 }, TABLE = { x: 600, y: 545 };
-const SHORT = { director: "Director", "channel-analyst": "Analyst", "topic-researcher": "Topic", "script-writer": "Script", "video-maker": "Video", "quality-checker": "Quality", "seo-packager": "SEO" };
-const SHIRT = { director: "#34495e", "channel-analyst": "#2a8c82", "topic-researcher": "#7d8f2a", "script-writer": "#9b4d8f", "video-maker": "#b5523b", "quality-checker": "#4b6cb7", "seo-packager": "#5a8f4e" };
+const SHORT = { director: "Director", "channel-analyst": "Analyst", "topic-researcher": "Topic", "trend-researcher": "Trend", "script-writer": "Script", "video-maker": "Video", "quality-checker": "Quality", "seo-packager": "SEO" };
+const SHIRT = { director: "#34495e", "channel-analyst": "#2a8c82", "topic-researcher": "#7d8f2a", "trend-researcher": "#c08a2b", "script-writer": "#9b4d8f", "video-maker": "#b5523b", "quality-checker": "#4b6cb7", "seo-packager": "#5a8f4e" };
 const SEAT = {}, MEET = {}, REST = {};
 (function buildMap() {
   let s = '<rect class="carpet" width="1200" height="700" rx="12"/>';
@@ -465,9 +466,10 @@ const SEAT = {}, MEET = {}, REST = {};
     s += `<rect class="room" x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="14"/><rect class="room-top" style="--rc:${r.c}" x="${r.x + 16}" y="${r.y + 16}" width="7" height="24" rx="3.5"/>`
       + `<text class="room-name" x="${r.x + 32}" y="${r.y + 35}">${r.name}</text><text class="room-count" id="rc-${k}" x="${r.x + r.w - 16}" y="${r.y + 34}"></text>`;
     r.agents.forEach((id, i) => {
-      const dx = r.x + r.w * (r.agents.length === 1 ? 0.5 : i ? 0.72 : 0.28), dy = r.y + 78;
+      const n = r.agents.length, dw = n > 2 ? 94 : 124;     // three share a room on narrower desks
+      const dx = r.x + r.w * (n === 1 ? 0.5 : n === 2 ? (i ? 0.72 : 0.28) : 0.19 + 0.31 * i), dy = r.y + 78;
       SEAT[id] = { x: dx, y: dy + 96 };
-      s += `<rect class="dk" x="${dx - 62}" y="${dy}" width="124" height="50" rx="7"/><rect class="mon" id="mon-${id}" x="${dx - 24}" y="${dy + 8}" width="48" height="16" rx="3"/>`;
+      s += `<rect class="dk" x="${dx - dw / 2}" y="${dy}" width="${dw}" height="50" rx="7"/><rect class="mon" id="mon-${id}" x="${dx - 24}" y="${dy + 8}" width="48" height="16" rx="3"/>`;
     });
   });
   s += `<ellipse class="rug" cx="${TABLE.x}" cy="${TABLE.y}" rx="196" ry="142"/><ellipse class="tbl" cx="${TABLE.x}" cy="${TABLE.y}" rx="92" ry="52"/>`
