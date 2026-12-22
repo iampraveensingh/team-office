@@ -506,6 +506,7 @@ function normaliseBoard(raw) {
     lessons: { works: texts(L.works), fails: texts(L.fails), next: texts(L.next) },
     weekdays: arr(raw.weekdays).slice(0, 7).map((x) => clip(x, 60)),
     festivals: arr(raw.festivals).filter((f) => f && isDate(f.date)).map((f) => ({ date: f.date, name: clip(f.name, 60) })),
+    skip: arr(raw.skip).filter(isDate).slice(0, 14),
     weekly: Wk && isDate(Wk.date) ? { date: Wk.date, points: texts(Wk.points) } : null,
     today: T && isDate(T.date) && /^[a-z0-9][a-z0-9-]{0,58}$/.test(T.name || "") ? { date: T.date, name: T.name, title: clip(T.title, 120), thumb: T.thumb === "thumbs/" + T.name + ".jpg" } : null,
   };
@@ -690,10 +691,12 @@ function render() {
   const need = $("need-note");
   if (dirStage === "approval") { need.hidden = false; need.textContent = "Video tayyar hai. Upload ke liye Claude me \"haan, upload karo\" likhiye."; }
   else need.hidden = true;
-  $("sched").hidden = !schedule; $("sched").textContent = schedule ? "Agla run: " + schedule : "";
+  // a day off (channel/chhutti.txt on the director's PC): no short is made, and the bell stays quiet
+  const dayOff = !demo && !!board && board.skip.includes(istDate(new Date()));
+  $("sched").hidden = !schedule && !dayOff; $("sched").textContent = dayOff ? "Aaj subah ka run chhutti par hai. Kal se phir roz ki tarah." : schedule ? "Agla run: " + schedule : "";
 
   // the red bell also rings when the morning run has not started by 10:30
-  if (!demo && connected && /9 baje/.test(schedule) && !run.length) {
+  if (!demo && connected && !dayOff && /9 baje/.test(schedule) && !run.length) {
     const hm = new Intl.DateTimeFormat("en-GB", { timeZone: IST, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date());
     if (hm >= "10:30") alerts.push("Aaj subah 9 baje ka run abhi tak shuru nahi hua. Laptop ya Claude app band ho sakta hai.");
   }
