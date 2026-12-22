@@ -132,6 +132,14 @@
    "text": "Nayi tasveer lag gayi. Ab poora video ban raha hai (lagbhag 12 minute lagenge)",
    "run": "2026-12-22",
    "piece": "mahadev-kirat"
+  },
+  {
+   "t": "2026-12-22T20:48:19+05:30",
+   "agent": "video-maker",
+   "status": "done",
+   "text": "Kahani wala short ban gaya: 42 second, 9 MB",
+   "run": "2026-12-22",
+   "piece": "mahadev-kirat"
   }
  ]
 }
