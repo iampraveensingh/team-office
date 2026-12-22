@@ -164,6 +164,14 @@
    "text": "Jaanch ke sudhaar laga raha hai: baan saaf dikhen, Arjun ka chehra na dhake, tasveer jaldi badle",
    "run": "2026-12-22",
    "piece": "mahadev-kirat"
+  },
+  {
+   "t": "2026-12-22T21:04:39+05:30",
+   "agent": "video-maker",
+   "status": "working",
+   "text": "Sudhaar lag gaye. Video dobara ban raha hai (lagbhag 6 minute)",
+   "run": "2026-12-22",
+   "piece": "mahadev-kirat"
   }
  ]
 }
