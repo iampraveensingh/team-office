@@ -728,7 +728,6 @@ async function getJson(file) {
   for (const src of sources(file)) {
     try {
       const res = await fetch(src.url, { headers: src.headers });
-      if (res.status === 404) return { body: null, note: src.note };
       if (!res.ok) continue;
       return { body: await res.json(), note: src.note };
     } catch (err) { /* try the next source */ }
@@ -744,8 +743,9 @@ async function pull() {
     schedule = clip(ev.body.schedule, 120);
     connected = true; setConn("live", ev.note);
   } else setConn(connected ? "warn" : "down", connected ? "Nayi khabar nahi mil pa rahi" : "Data nahi mil paya");
-  // the channel board changes a few times a day at most: read it on the first pull and then every fifth one
-  if (pulls++ % 5 === 0) { const bd = await getJson("board.json"); if (bd && bd.body) board = normaliseBoard(bd.body); }
+  // the channel board changes a few times a day at most: read it until it has come once, then on every fifth pull
+  if (!board || pulls % 5 === 0) { const bd = await getJson("board.json"); if (bd && bd.body) board = normaliseBoard(bd.body) || board; }
+  pulls++;
   render();
 }
 pull();
