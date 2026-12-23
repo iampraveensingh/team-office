@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T21:18:17+05:30",
+ "updated": "2026-12-23T20:30:48+05:30",
  "goal": {
   "subs": 500,
   "shortsViews": 3000000
@@ -8,6 +8,13 @@
   {
    "date": "2026-12-22",
    "subs": 416,
+   "views7": null,
+   "shorts90": null,
+   "note": ""
+  },
+  {
+   "date": "2026-12-23",
+   "subs": 419,
    "views7": null,
    "shorts90": null,
    "note": ""
@@ -49,7 +56,7 @@
    "name": "ganesh-painting",
    "topic": "Ganesh ji",
    "style": "painting",
-   "at": "Budh 18:00 (schedule hai)",
+   "at": "Budh 18:00",
    "v24": "—",
    "v24n": null,
    "v7": "—",
@@ -58,6 +65,21 @@
    "likes": "—",
    "subs": "—",
    "lesson": "Pehla painting wala short: purane style se tulna karni hai."
+  },
+  {
+   "date": "2026-12-24",
+   "name": "mahadev-kirat",
+   "topic": "Mahadev (Arjun ki pariksha)",
+   "style": "painting",
+   "at": "Guru 18:00 (schedule hai)",
+   "v24": "—",
+   "v24n": null,
+   "v7": "—",
+   "v7n": null,
+   "stay": "—",
+   "likes": "—",
+   "subs": "—",
+   "lesson": "kahani. Pehla kahani wala short (42 second): status wale short se tulna karni hai."
   }
  ],
  "lessons": {
@@ -88,11 +110,12 @@
  ],
  "festivals": [],
  "skip": [
-  "2026-12-23"
+  "2026-12-23",
+  "2026-12-24"
  ],
  "weekly": null,
  "today": {
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "name": "mahadev-kirat",
   "title": "जब अर्जुन एक शिकारी से जीत न सके 🏹 महादेव कथा #shorts",
   "thumb": "thumbs/mahadev-kirat.jpg"
