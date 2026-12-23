@@ -198,6 +198,15 @@
    "run": "2026-12-23",
    "piece": "mahadev-kirat",
    "stage": "uploading"
+  },
+  {
+   "t": "2026-12-23T20:30:44+05:30",
+   "agent": "director",
+   "status": "done",
+   "text": "Arjun wali kahani YouTube par 24 December shaam 6 baje ke liye schedule ho gayi",
+   "run": "2026-12-23",
+   "piece": "mahadev-kirat",
+   "stage": "uploaded"
   }
  ]
 }
