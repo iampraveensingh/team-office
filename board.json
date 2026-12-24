@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T11:20:10+05:30",
+ "updated": "2026-12-24T11:20:24+05:30",
  "goal": {
   "subs": 500,
   "shortsViews": 3000000
@@ -124,28 +124,16 @@
  ],
  "festivals": [
   {
-   "date": "2026-12-26",
-   "name": "Sankashti Chaturthi (Ganesh ji)"
-  },
-  {
    "date": "2027-01-03",
-   "name": "Saphala Ekadashi (Vishnu ji)"
-  },
-  {
-   "date": "2027-01-05",
-   "name": "Pradosh vrat aur Masik Shivratri (Mahadev)"
+   "name": "Saphala Ekadashi"
   },
   {
    "date": "2027-01-07",
    "name": "Paush Amavasya"
   },
   {
-   "date": "2027-01-11",
-   "name": "Vinayaka Chaturthi (Ganesh ji)"
-  },
-  {
    "date": "2027-01-15",
-   "name": "Makar Sankranti (Surya Dev)"
+   "name": "Makar Sankranti"
   }
  ],
  "skip": [
