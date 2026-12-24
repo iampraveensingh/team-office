@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T11:08:19+05:30",
+ "updated": "2026-12-24T11:20:10+05:30",
  "goal": {
   "subs": 500,
   "shortsViews": 3000000
@@ -109,7 +109,8 @@
    "Hanuman ji ka short shaam 6 baje: subah wale (119 views) se tulna, tab samay ka jawab milega.",
    "\"Mere\" ki jagah \"hum sabke\" bolna: ek darshak ne comment me yahi kaha aur us comment ko sabse zyada like mile.",
    "Har short ke do hook likh kar behtar wala chunna.",
-   "Kahani wala short takraav ke pal se shuru karna (\"Jab ... ne ... ko ...\"), aur uske numbers status short se milana. (Bade channels dekh kar mila ishara, apne n…"
+   "Kahani ka title aur shuruaat wahan rokna jahan jawab aane wala ho (\"... kisse jeet na sake?\"), daav bada dikhana (do bade naam aamne-saamne), aur description m…",
+   "15–20 second ka short \"katha ka ek pal + aaj ki ek seekh\" ke dhang me aazmana (jaise Nandi ka intezaar), aur numbers status short se milana. (24 Dec ki khoj: e…"
   ]
  },
  "weekdays": [
@@ -121,7 +122,32 @@
   "Lakshmi ji / Santoshi Maa",
   "Shani Dev / Hanuman ji"
  ],
- "festivals": [],
+ "festivals": [
+  {
+   "date": "2026-12-26",
+   "name": "Sankashti Chaturthi (Ganesh ji)"
+  },
+  {
+   "date": "2027-01-03",
+   "name": "Saphala Ekadashi (Vishnu ji)"
+  },
+  {
+   "date": "2027-01-05",
+   "name": "Pradosh vrat aur Masik Shivratri (Mahadev)"
+  },
+  {
+   "date": "2027-01-07",
+   "name": "Paush Amavasya"
+  },
+  {
+   "date": "2027-01-11",
+   "name": "Vinayaka Chaturthi (Ganesh ji)"
+  },
+  {
+   "date": "2027-01-15",
+   "name": "Makar Sankranti (Surya Dev)"
+  }
+ ],
  "skip": [
   "2026-12-24"
  ],
