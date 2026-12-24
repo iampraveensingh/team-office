@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T20:30:48+05:30",
+ "updated": "2026-12-24T11:08:19+05:30",
  "goal": {
   "subs": 500,
   "shortsViews": 3000000
@@ -15,9 +15,16 @@
   {
    "date": "2026-12-23",
    "subs": 419,
-   "views7": null,
-   "shorts90": null,
-   "note": ""
+   "views7": 1600,
+   "shorts90": 1800,
+   "note": "Studio ka data 22 Dec tak ka."
+  },
+  {
+   "date": "2026-12-24",
+   "subs": 419,
+   "views7": 1600,
+   "shorts90": 1800,
+   "note": "Data 22 Dec tak. 90 din me engaged views 912. Earn page ka meter 76 dikhata hai (18 Dec tak ka)."
   }
  ],
  "shorts": [
@@ -31,10 +38,10 @@
    "v24n": 1400,
    "v7": "—",
    "v7n": null,
-   "stay": "53.7",
-   "likes": "102",
+   "stay": "54.0",
+   "likes": "105",
    "subs": "+10",
-   "lesson": "Shuru ka frame khaali tha → swipe zyada. Shaam ka samay accha."
+   "lesson": "65 ghante me 1,567 views, lagbhag saare pehle 4 ghante me. 46% shuru me swipe. Ausat 11 sec dekha (71%). Comment me jaap likha gaya."
   },
   {
    "date": "2026-12-22",
@@ -42,14 +49,14 @@
    "topic": "Hanuman ji",
    "style": "flowfield",
    "at": "Mangal 10:55",
-   "v24": "—",
-   "v24n": null,
+   "v24": "119 (48h)",
+   "v24n": 119,
    "v7": "—",
    "v7n": null,
-   "stay": "—",
-   "likes": "—",
-   "subs": "—",
-   "lesson": "Subah ka upload: shaam se tulna karni hai."
+   "stay": "51.6",
+   "likes": "7",
+   "subs": "0",
+   "lesson": "Subah ka upload: 48 ghante me sirf 119 views, 48.5% swipe, naya subscriber nahi. Feed ne kam dikhaya. Ek hi video, pakka nahi."
   },
   {
    "date": "2026-12-23",
@@ -57,14 +64,14 @@
    "topic": "Ganesh ji",
    "style": "painting",
    "at": "Budh 18:00",
-   "v24": "—",
-   "v24n": null,
+   "v24": "124 (17h)",
+   "v24n": 124,
    "v7": "—",
    "v7n": null,
-   "stay": "—",
-   "likes": "—",
-   "subs": "—",
-   "lesson": "Pehla painting wala short: purane style se tulna karni hai."
+   "stay": "60.8",
+   "likes": "30",
+   "subs": "+3",
+   "lesson": "Painting style ne sabse accha roka (60.8%), 124 views par 30 like aur +3 subs. Par views pehle 2-3 ghante ke baad ruk gaye."
   },
   {
    "date": "2026-12-24",
@@ -84,17 +91,23 @@
  ],
  "lessons": {
   "works": [
-   "Mahadev, Hanuman ji aur Ganesh ji ke chhote status shorts.",
-   "Shaam 6 baje ke aas-paas ka upload (Mahadev short: 1.4K views, 102 likes, +10 subscribers).",
-   "Aakhir me \"comment me likhiye\" wali line."
+   "Mahadev ka short sabse aage: 3 din me 1,567 views, 105 like, +10 subscribers.",
+   "Painting wala tareeka zyada rokta hai: Ganesh short me 60.8% ruke (purane tareeke me 54% aur 51.6%). Abhi ek hi video.",
+   "Painting short par like aur subscriber zyada: 124 views par 30 like, +3 subscribers.",
+   "\"Comment me likhiye\" wali line: Mahadev ke 8 me se 6 comment me wahi jaap likha gaya.",
+   "Lagbhag saare views Shorts feed se aate hain (76% se 96%), isliye pehle 2 second sabse zaroori."
   ],
   "fails": [
-   "Shuru ka khaali frame: Mahadev short me 46% log shuru me hi swipe kar gaye.",
+   "Shuru me swipe: purane tareeke ke dono short me 46% aur 48.5% log turant aage badh gaye.",
+   "Subah 11 baje wala Hanuman short: 2 din me 119 views, naya subscriber nahi. (Ek hi video.)",
+   "Sirf shaam ka samay kaafi nahi: shaam 6 baje ka Ganesh short bhi 17 ghante me 124 views par ruka.",
+   "Views pehle 2 se 4 ghante me hi aate hain, uske baad lagbhag band.",
    "Pets, Durga aur 60 second ki lambi video (lagbhag 20 views)."
   ],
   "next": [
-   "Subah ka upload ya shaam ka: Hanuman short (subah 10:55) ke numbers se tulna.",
-   "Painting wala naya tareeka (Ganesh ji test) purane tareeke se behtar rokta hai ya nahi.",
+   "Somvar shaam Mahadev ka status short painting style me: 21 Dec wale (1,567 views, 54% ruke) se seedhi tulna.",
+   "Hanuman ji ka short shaam 6 baje: subah wale (119 views) se tulna, tab samay ka jawab milega.",
+   "\"Mere\" ki jagah \"hum sabke\" bolna: ek darshak ne comment me yahi kaha aur us comment ko sabse zyada like mile.",
    "Har short ke do hook likh kar behtar wala chunna.",
    "Kahani wala short takraav ke pal se shuru karna (\"Jab ... ne ... ko ...\"), aur uske numbers status short se milana. (Bade channels dekh kar mila ishara, apne n…"
   ]
@@ -110,12 +123,21 @@
  ],
  "festivals": [],
  "skip": [
-  "2026-12-23",
   "2026-12-24"
  ],
- "weekly": null,
+ "weekly": {
+  "date": "2026-12-24",
+  "points": [
+   "Is hafte 3 short public hue: Mahadev, Hanuman ji aur Ganesh ji. Chautha, pehla kahani wala short, aaj shaam 6 baje aayega.",
+   "Sabse accha: Mahadev short. 3 din me 1,567 views, 105 like, +10 subscribers.",
+   "Sabse kamzor: subah wala Hanuman short. 2 din me 119 views, 7 like, naya subscriber nahi.",
+   "Naya painting style (Ganesh ji): 60.8% log ruke aur 124 views par 30 like mile. Rokta accha hai, par views abhi kam hain.",
+   "Subscribers 419 (7 din me +8). 500 ke liye 81 aur chahiye. 90 din me Shorts views 1.8K, lakshya 30 lakh.",
+   "Agle hafte: Mahadev ka short painting style me, Hanuman ji ka short shaam ko, aur shuru ka swipe 40% se neeche laana."
+  ]
+ },
  "today": {
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "name": "mahadev-kirat",
   "title": "जब अर्जुन एक शिकारी से जीत न सके 🏹 महादेव कथा #shorts",
   "thumb": "thumbs/mahadev-kirat.jpg"
