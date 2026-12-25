@@ -270,6 +270,13 @@
    "status": "done",
    "text": "R&D ka daur poora. Aaj shaam 6 baje Arjun wali kahani public hogi",
    "run": "2026-12-24"
+  },
+  {
+   "t": "2026-12-25T11:56:34+05:30",
+   "agent": "director",
+   "status": "working",
+   "text": "Subah ka run shuru: aaj Shukravar ka short tayyar ho raha hai.",
+   "run": "2026-12-25"
   }
  ]
 }
