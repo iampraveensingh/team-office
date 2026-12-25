@@ -291,6 +291,14 @@
    "status": "working",
    "text": "Aaj ka vishay chun raha hai.",
    "run": "2026-12-25"
+  },
+  {
+   "t": "2026-12-25T11:58:26+05:30",
+   "agent": "topic-researcher",
+   "status": "done",
+   "text": "Kal Sankashti Chaturthi hai, isliye aaj ka short Ganesh ji par: chaand ka intezaar aur sabr ki seekh.",
+   "run": "2026-12-25",
+   "topic": "Ganesh ji: Sankashti Chaturthi"
   }
  ]
 }
