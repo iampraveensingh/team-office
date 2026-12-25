@@ -306,6 +306,14 @@
    "status": "done",
    "text": "Number padh liye: 419 subscribers. Chhota painting wala short sabse accha rokta hai.",
    "run": "2026-12-25"
+  },
+  {
+   "t": "2026-12-25T12:01:57+05:30",
+   "agent": "script-writer",
+   "status": "working",
+   "text": "Sankashti Chaturthi wale Ganesh short ki script likh raha hai.",
+   "run": "2026-12-25",
+   "topic": "Ganesh ji: Sankashti Chaturthi"
   }
  ]
 }
