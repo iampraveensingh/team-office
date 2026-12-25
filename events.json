@@ -348,6 +348,14 @@
    "text": "Video ke frame aur awaaz jaanch raha hai.",
    "run": "2026-12-25",
    "piece": "ganesh-sankashti"
+  },
+  {
+   "t": "2026-12-25T12:43:16+05:30",
+   "agent": "quality-checker",
+   "status": "done",
+   "text": "Jaanch PASS: frame, likhavat aur awaaz theek.",
+   "run": "2026-12-25",
+   "piece": "ganesh-sankashti"
   }
  ]
 }
