@@ -364,6 +364,14 @@
    "text": "Title aur description likh raha hai.",
    "run": "2026-12-25",
    "piece": "ganesh-sankashti"
+  },
+  {
+   "t": "2026-12-25T12:44:41+05:30",
+   "agent": "seo-packager",
+   "status": "done",
+   "text": "Title aur description tayyar.",
+   "run": "2026-12-25",
+   "piece": "ganesh-sankashti"
   }
  ]
 }
