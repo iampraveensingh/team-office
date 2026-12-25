@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T11:20:24+05:30",
+ "updated": "2026-12-25T12:01:55+05:30",
  "goal": {
   "subs": 500,
   "shortsViews": 3000000
@@ -25,6 +25,13 @@
    "views7": 1600,
    "shorts90": 1800,
    "note": "Data 22 Dec tak. 90 din me engaged views 912. Earn page ka meter 76 dikhata hai (18 Dec tak ka)."
+  },
+  {
+   "date": "2026-12-25",
+   "subs": 419,
+   "views7": 1800,
+   "shorts90": 1900,
+   "note": "Studio ka data 23 Dec tak ka. 28 din views 1.8K. 90 din me engaged views 985. 7 din me +11 subscribers."
   }
  ],
  "shorts": [
@@ -38,10 +45,10 @@
    "v24n": 1400,
    "v7": "—",
    "v7n": null,
-   "stay": "54.0",
-   "likes": "105",
+   "stay": "54.1",
+   "likes": "106",
    "subs": "+10",
-   "lesson": "65 ghante me 1,567 views, lagbhag saare pehle 4 ghante me. 46% shuru me swipe. Ausat 11 sec dekha (71%). Comment me jaap likha gaya."
+   "lesson": "90 ghante me 1,570 views, lagbhag saare pehle 4 ghante me (pichhle 48 ghante me sirf 15). 45.9% shuru me swipe. Ausat 11 sec dekha (71%). Comment me jaap likha gaya."
   },
   {
    "date": "2026-12-22",
@@ -64,43 +71,45 @@
    "topic": "Ganesh ji",
    "style": "painting",
    "at": "Budh 18:00",
-   "v24": "124 (17h)",
-   "v24n": 124,
+   "v24": "129",
+   "v24n": 129,
    "v7": "—",
    "v7n": null,
-   "stay": "60.8",
-   "likes": "30",
+   "stay": "59.2",
+   "likes": "31",
    "subs": "+3",
-   "lesson": "Painting style ne sabse accha roka (60.8%), 124 views par 30 like aur +3 subs. Par views pehle 2-3 ghante ke baad ruk gaye."
+   "lesson": "Painting style ne sabse accha roka (59.2%), 42 ghante me 131 views par 31 like aur +3 subs. Ausat 26 sec dekha (149%, log dobara dekhte hain). Par views pehle 2-3 ghante ke baad ruk gaye."
   },
   {
    "date": "2026-12-24",
    "name": "mahadev-kirat",
    "topic": "Mahadev (Arjun ki pariksha)",
    "style": "painting",
-   "at": "Guru 18:00 (schedule hai)",
-   "v24": "—",
-   "v24n": null,
+   "at": "Guru 18:00",
+   "v24": "90 (18h)",
+   "v24n": 90,
    "v7": "—",
    "v7n": null,
-   "stay": "—",
-   "likes": "—",
-   "subs": "—",
-   "lesson": "kahani. Pehla kahani wala short (42 second): status wale short se tulna karni hai."
+   "stay": "48.2",
+   "likes": "10",
+   "subs": "0",
+   "lesson": "kahani. Pehla kahani wala short (42 second): 18 ghante me 90 views (87 pehle 4 ghante me), 51.8% shuru me swipe, ausat 20 sec dekha (47%), naya subscriber nahi. Status wale painting short (129 views,…"
   }
  ],
  "lessons": {
   "works": [
-   "Mahadev ka short sabse aage: 3 din me 1,567 views, 105 like, +10 subscribers.",
-   "Painting wala tareeka zyada rokta hai: Ganesh short me 60.8% ruke (purane tareeke me 54% aur 51.6%). Abhi ek hi video.",
-   "Painting short par like aur subscriber zyada: 124 views par 30 like, +3 subscribers.",
+   "Mahadev ka status short sabse aage: 4 din me 1,570 views, 106 like, +10 subscribers.",
+   "Chhota painting short sabse zyada rokta hai: Ganesh short me 59.2% ruke (purane tareeke me 54.1% aur 51.6%). Abhi ek hi video.",
+   "Chhota painting short log dobara dekhte hain: 18 second ki video, ausat 26 second dekhi gayi.",
+   "Painting short par like aur subscriber zyada: 131 views par 31 like, +3 subscribers.",
    "\"Comment me likhiye\" wali line: Mahadev ke 8 me se 6 comment me wahi jaap likha gaya.",
    "Lagbhag saare views Shorts feed se aate hain (76% se 96%), isliye pehle 2 second sabse zaroori."
   ],
   "fails": [
-   "Shuru me swipe: purane tareeke ke dono short me 46% aur 48.5% log turant aage badh gaye.",
-   "Subah 11 baje wala Hanuman short: 2 din me 119 views, naya subscriber nahi. (Ek hi video.)",
-   "Sirf shaam ka samay kaafi nahi: shaam 6 baje ka Ganesh short bhi 17 ghante me 124 views par ruka.",
+   "Pehla kahani wala short (42 second): 18 ghante me 90 views, 51.8% turant swipe, naya subscriber nahi. (Ek hi kahani, pakka nahi.)",
+   "Shuru me swipe: purane tareeke ke dono short me 45.9% aur 48.5% log turant aage badh gaye.",
+   "Subah 11 baje wala Hanuman short: 3 din me 119 views, naya subscriber nahi. (Ek hi video.)",
+   "Sirf shaam ka samay kaafi nahi: shaam 6 baje ke Ganesh (24 ghante me 129) aur kahani (18 ghante me 90) dono ruk gaye.",
    "Views pehle 2 se 4 ghante me hi aate hain, uske baad lagbhag band.",
    "Pets, Durga aur 60 second ki lambi video (lagbhag 20 views)."
   ],
@@ -109,7 +118,7 @@
    "Hanuman ji ka short shaam 6 baje: subah wale (119 views) se tulna, tab samay ka jawab milega.",
    "\"Mere\" ki jagah \"hum sabke\" bolna: ek darshak ne comment me yahi kaha aur us comment ko sabse zyada like mile.",
    "Har short ke do hook likh kar behtar wala chunna.",
-   "Kahani ka title aur shuruaat wahan rokna jahan jawab aane wala ho (\"... kisse jeet na sake?\"), daav bada dikhana (do bade naam aamne-saamne), aur description m…",
+   "Agli kahani chhoti (30 second ke aas-paas) aur pehle 2 second me hi sabse bada drishya: 42 second wali kahani me 51.8% swipe hua aur log ausat 20 second par ch…",
    "15–20 second ka short \"katha ka ek pal + aaj ki ek seekh\" ke dhang me aazmana (jaise Nandi ka intezaar), aur numbers status short se milana. (24 Dec ki khoj: e…"
   ]
  },
@@ -124,6 +133,10 @@
  ],
  "festivals": [
   {
+   "date": "2026-12-26",
+   "name": "Akhuratha Sankashti Chaturthi"
+  },
+  {
    "date": "2027-01-03",
    "name": "Saphala Ekadashi"
   },
@@ -136,9 +149,7 @@
    "name": "Makar Sankranti"
   }
  ],
- "skip": [
-  "2026-12-24"
- ],
+ "skip": [],
  "weekly": {
   "date": "2026-12-24",
   "points": [
@@ -150,10 +161,5 @@
    "Agle hafte: Mahadev ka short painting style me, Hanuman ji ka short shaam ko, aur shuru ka swipe 40% se neeche laana."
   ]
  },
- "today": {
-  "date": "2026-12-24",
-  "name": "mahadev-kirat",
-  "title": "जब अर्जुन एक शिकारी से जीत न सके 🏹 महादेव कथा #shorts",
-  "thumb": "thumbs/mahadev-kirat.jpg"
- }
+ "today": null
 }
