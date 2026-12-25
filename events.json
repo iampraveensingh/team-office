@@ -332,6 +332,14 @@
    "run": "2026-12-25",
    "topic": "Ganesh ji: Sankashti Chaturthi",
    "piece": "ganesh-sankashti"
+  },
+  {
+   "t": "2026-12-25T12:40:17+05:30",
+   "agent": "video-maker",
+   "status": "done",
+   "text": "Video ban gayi: 17.75 second, raat ke chaand wali painting.",
+   "run": "2026-12-25",
+   "piece": "ganesh-sankashti"
   }
  ]
 }
