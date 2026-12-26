@@ -411,6 +411,16 @@
    "text": "Aaj Sankashti Chaturthi hai. Kal bana hua Ganesh ji ka short dobara jaanch raha hu.",
    "run": "2026-12-26",
    "piece": "ganesh-sankashti"
+  },
+  {
+   "t": "2026-12-26T20:29:30+05:30",
+   "agent": "director",
+   "status": "waiting",
+   "text": "Aaj Sankashti ka Ganesh short tayyar hai. Praveen ji ki haan ka intezaar.",
+   "run": "2026-12-26",
+   "topic": "Ganesh ji: Sankashti Chaturthi",
+   "piece": "ganesh-sankashti",
+   "stage": "approval"
   }
  ]
 }
