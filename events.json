@@ -430,6 +430,16 @@
    "run": "2026-12-26",
    "piece": "ganesh-sankashti",
    "stage": "uploading"
+  },
+  {
+   "t": "2026-12-26T21:19:08+05:30",
+   "agent": "director",
+   "status": "done",
+   "text": "Ganesh ji ka Sankashti Chaturthi short YouTube par public ho gaya.",
+   "run": "2026-12-26",
+   "topic": "Ganesh ji: Sankashti Chaturthi",
+   "piece": "ganesh-sankashti",
+   "stage": "uploaded"
   }
  ]
 }
