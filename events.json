@@ -454,6 +454,14 @@
    "status": "done",
    "text": "Script tayyar: Yuddh me Shri Ram bhi thake",
    "run": "2026-12-27"
+  },
+  {
+   "t": "2026-12-27T16:42:06+05:30",
+   "agent": "video-maker",
+   "status": "working",
+   "text": "Awaaz aur animation bana raha hai",
+   "run": "2026-12-27",
+   "piece": "surya-aditya-hriday"
   }
  ]
 }
