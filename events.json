@@ -447,6 +447,13 @@
    "status": "working",
    "text": "Aaj ka run chal raha hai: Ravivar. Vishay chun rahe hain.",
    "run": "2026-12-27"
+  },
+  {
+   "t": "2026-12-27T16:41:57+05:30",
+   "agent": "script-writer",
+   "status": "done",
+   "text": "Script tayyar: Yuddh me Shri Ram bhi thake",
+   "run": "2026-12-27"
   }
  ]
 }
