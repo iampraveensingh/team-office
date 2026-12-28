@@ -547,6 +547,15 @@
    "text": "PASS. Ek chhota daag mila tha, theek ho gaya.",
    "run": "2026-12-28",
    "piece": "surya-aditya-hriday"
+  },
+  {
+   "t": "2026-12-28T13:25:21+05:30",
+   "agent": "director",
+   "status": "waiting",
+   "text": "Surya Dev ka short tayyar hai. Upload ke liye Praveen ji ki haan ka intezaar.",
+   "run": "2026-12-28",
+   "piece": "surya-aditya-hriday",
+   "stage": "approval"
   }
  ]
 }
