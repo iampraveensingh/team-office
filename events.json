@@ -483,6 +483,14 @@
    "status": "working",
    "text": "Aaj ka run shuru. Somvar, Mahadev ka din.",
    "run": "2026-12-28"
+  },
+  {
+   "t": "2026-12-28T10:55:58+05:30",
+   "agent": "topic-researcher",
+   "status": "done",
+   "text": "Vishay mil gaya: Nandi, jo bina kuch maange Mahadev ko dekhte hain",
+   "run": "2026-12-28",
+   "topic": "Mahadev: Nandi ki bhakti"
   }
  ]
 }
