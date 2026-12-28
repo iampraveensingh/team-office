@@ -539,6 +539,14 @@
    "text": "Surya Dev wale short ki jaanch kar raha hai.",
    "run": "2026-12-28",
    "piece": "surya-aditya-hriday"
+  },
+  {
+   "t": "2026-12-28T13:25:18+05:30",
+   "agent": "quality-checker",
+   "status": "done",
+   "text": "PASS. Ek chhota daag mila tha, theek ho gaya.",
+   "run": "2026-12-28",
+   "piece": "surya-aditya-hriday"
   }
  ]
 }
