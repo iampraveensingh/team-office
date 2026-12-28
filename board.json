@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T11:52:39+05:30",
+ "updated": "2026-12-28T13:25:25+05:30",
  "goal": {
   "subs": 500,
   "shortsViews": 3000000
@@ -195,5 +195,10 @@
    "Agle hafte: Somvar shaam Mahadev ka painting short, Hanuman ji ka short shaam 6 baje, aur kahani wala short 31 Dec se pehle nahi."
   ]
  },
- "today": null
+ "today": {
+  "date": "2026-12-28",
+  "name": "surya-aditya-hriday",
+  "title": "सूर्यदेव ☀️ जब युद्ध में श्रीराम भी थके #shorts",
+  "thumb": "thumbs/surya-aditya-hriday.jpg"
+ }
 }
