@@ -462,6 +462,13 @@
    "text": "Awaaz aur animation bana raha hai",
    "run": "2026-12-27",
    "piece": "surya-aditya-hriday"
+  },
+  {
+   "t": "2026-12-28T10:50:08+05:30",
+   "agent": "topic-researcher",
+   "status": "working",
+   "text": "Aaj ka vishay aur aage ke tyohar dekh raha hai",
+   "run": "2026-12-28"
   }
  ]
 }
