@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T11:19:17+05:30",
+ "updated": "2026-12-29T15:30:59+05:30",
  "goal": {
   "subs": 500,
   "shortsViews": 3000000
@@ -236,5 +236,10 @@
    "Agle hafte: Somvar shaam Mahadev ka painting short, Hanuman ji ka short shaam 6 baje, aur kahani wala short 31 Dec se pehle nahi."
   ]
  },
- "today": null
+ "today": {
+  "date": "2026-12-29",
+  "name": "hanuman-chaupai",
+  "title": "हनुमान जी के आगे चट्टान क्या? 🚩 दुर्गम काज जगत के जेते #shorts",
+  "thumb": "thumbs/hanuman-chaupai.jpg"
+ }
 }
