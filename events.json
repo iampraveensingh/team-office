@@ -749,6 +749,16 @@
    "text": "Hanuman ji ke short ki jaanch kar raha hai.",
    "run": "2026-12-29",
    "piece": "hanuman-chaupai"
+  },
+  {
+   "t": "2026-12-29T15:30:48+05:30",
+   "agent": "director",
+   "status": "waiting",
+   "text": "Hanuman ji ka short tayyar hai. Upload ke liye Praveen ji ki haan ka intezaar.",
+   "run": "2026-12-29",
+   "topic": "Hanuman ji: durgam kaaj",
+   "piece": "hanuman-chaupai",
+   "stage": "approval"
   }
  ]
 }
