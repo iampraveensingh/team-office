@@ -777,6 +777,15 @@
    "topic": "Hanuman ji: durgam kaaj",
    "piece": "hanuman-chaupai",
    "stage": "approval"
+  },
+  {
+   "t": "2026-12-29T19:39:46+05:30",
+   "agent": "director",
+   "status": "working",
+   "text": "Praveen ji ki haan mil gayi. Hanuman ji ka short upload ho raha hai.",
+   "run": "2026-12-29",
+   "piece": "hanuman-chaupai",
+   "stage": "uploading"
   }
  ]
 }
