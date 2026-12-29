@@ -716,6 +716,14 @@
    "text": "Script tayyar: Hanuman ke aage chattaan kya?",
    "run": "2026-12-29",
    "piece": "hanuman-chaupai"
+  },
+  {
+   "t": "2026-12-29T11:21:17+05:30",
+   "agent": "video-maker",
+   "status": "working",
+   "text": "Awaaz aur painting wali animation bana raha hai",
+   "run": "2026-12-29",
+   "piece": "hanuman-chaupai"
   }
  ]
 }
