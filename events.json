@@ -786,6 +786,15 @@
    "run": "2026-12-29",
    "piece": "hanuman-chaupai",
    "stage": "uploading"
+  },
+  {
+   "t": "2026-12-29T19:46:17+05:30",
+   "agent": "director",
+   "status": "done",
+   "text": "Hanuman ji ka short YouTube par live hai.",
+   "run": "2026-12-29",
+   "piece": "hanuman-chaupai",
+   "stage": "uploaded"
   }
  ]
 }
