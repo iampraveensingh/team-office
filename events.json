@@ -724,6 +724,15 @@
    "text": "Awaaz aur painting wali animation bana raha hai",
    "run": "2026-12-29",
    "piece": "hanuman-chaupai"
+  },
+  {
+   "t": "2026-12-29T15:12:24+05:30",
+   "agent": "video-maker",
+   "status": "working",
+   "text": "Hanuman ji ke short ka aakhri render chal raha hai.",
+   "run": "2026-12-29",
+   "topic": "Hanuman ji: durgam kaaj",
+   "piece": "hanuman-chaupai"
   }
  ]
 }
