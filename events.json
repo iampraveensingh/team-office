@@ -816,6 +816,14 @@
    "status": "working",
    "text": "Budhvar ke liye vishay dhoondh raha hai",
    "run": "2026-12-30"
+  },
+  {
+   "t": "2026-12-30T11:48:06+05:30",
+   "agent": "topic-researcher",
+   "status": "done",
+   "text": "Vishay chuna: Ganesh ji Ekdant, kalam tooti par likhna nahi ruka",
+   "run": "2026-12-30",
+   "topic": "Ganesh ji (Ekdant)"
   }
  ]
 }
