@@ -936,6 +936,13 @@
    "text": "Do pyaari kahaniyan ban rahi hain: 31 Dec ko Krishna-Sudama, naye saal par Ganesh ji",
    "run": "2026-12-30",
    "topic": "Krishna-Sudama aur Ganesh ji (naya saal)"
+  },
+  {
+   "t": "2026-12-30T22:13:53+05:30",
+   "agent": "script-writer",
+   "status": "done",
+   "text": "Do kahaniyan likhi: Krishna-Sudama (31 Dec) aur Ganesh ji ki parikrama (naya saal)",
+   "run": "2026-12-30"
   }
  ]
 }
