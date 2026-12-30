@@ -959,6 +959,14 @@
    "text": "Krishna-Sudama ki clay kahani ban gayi",
    "run": "2026-12-30",
    "piece": "krishna-sudama"
+  },
+  {
+   "t": "2026-12-30T23:08:06+05:30",
+   "agent": "quality-checker",
+   "status": "working",
+   "text": "Krishna-Sudama ki jaanch chal rahi hai",
+   "run": "2026-12-30",
+   "piece": "krishna-sudama"
   }
  ]
 }
