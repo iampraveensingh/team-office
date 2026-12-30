@@ -943,6 +943,14 @@
    "status": "done",
    "text": "Do kahaniyan likhi: Krishna-Sudama (31 Dec) aur Ganesh ji ki parikrama (naya saal)",
    "run": "2026-12-30"
+  },
+  {
+   "t": "2026-12-30T22:13:59+05:30",
+   "agent": "video-maker",
+   "status": "working",
+   "text": "Dono clay kahaniyon ke drishya ban rahe hain",
+   "run": "2026-12-30",
+   "piece": "krishna-sudama"
   }
  ]
 }
