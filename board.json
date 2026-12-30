@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T11:52:25+05:30",
+ "updated": "2026-12-30T14:59:30+05:30",
  "goal": {
   "subs": 500,
   "shortsViews": 3000000
@@ -258,5 +258,10 @@
    "Agle hafte: Somvar shaam Mahadev ka painting short, Hanuman ji ka short shaam 6 baje, aur kahani wala short 31 Dec se pehle nahi."
   ]
  },
- "today": null
+ "today": {
+  "date": "2026-12-30",
+  "name": "ganesh-clay",
+  "title": "कलम टूटी! क्या गणेश जी रुके? ✍️ एकदन्त की कथा #shorts",
+  "thumb": "thumbs/ganesh-clay.jpg"
+ }
 }
