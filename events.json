@@ -846,6 +846,14 @@
    "status": "done",
    "text": "Script taiyar. Shuruaat: Kalam tooti. Kya Ganesh ji ruke?",
    "run": "2026-12-30"
+  },
+  {
+   "t": "2026-12-30T11:58:30+05:30",
+   "agent": "video-maker",
+   "status": "working",
+   "text": "Awaaz aur painting wala animation bana raha hai",
+   "run": "2026-12-30",
+   "piece": "ganesh-ekdant"
   }
  ]
 }
