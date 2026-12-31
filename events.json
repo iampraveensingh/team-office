@@ -998,6 +998,16 @@
    "status": "done",
    "text": "Number padh liye: 433 subscribers. Hanuman chaupai short 1,804 views par hai.",
    "run": "2026-12-31"
+  },
+  {
+   "t": "2026-12-31T11:12:02+05:30",
+   "agent": "director",
+   "status": "waiting",
+   "text": "Krishna-Sudama short tayyar hai. Upload ke liye Praveen ji ki haan ka intezaar.",
+   "run": "2026-12-31",
+   "topic": "Krishna aur Sudama",
+   "piece": "krishna-sudama",
+   "stage": "approval"
   }
  ]
 }
