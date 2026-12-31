@@ -1022,6 +1022,16 @@
    "status": "done",
    "text": "Dono ke title aur description taiyaar",
    "run": "2026-12-31"
+  },
+  {
+   "t": "2026-12-31T14:15:17+05:30",
+   "agent": "director",
+   "status": "done",
+   "text": "Dono short schedule: Krishna-Sudama aaj shaam 6 baje, naye saal wala kal subah 7 baje",
+   "run": "2026-12-31",
+   "topic": "Krishna aur Sudama",
+   "piece": "krishna-sudama",
+   "stage": "uploaded"
   }
  ]
 }
