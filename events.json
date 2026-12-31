@@ -975,6 +975,15 @@
    "text": "Naye saal wali Ganesh ji ki clay kahani bhi ban gayi",
    "run": "2026-12-30",
    "piece": "ganesh-parikrama"
+  },
+  {
+   "t": "2026-12-31T11:06:06+05:30",
+   "agent": "director",
+   "status": "working",
+   "text": "Aaj ka Krishna-Sudama short kal raat hi ban chuka hai. Doosra nahi banega, bas dekh kar log me jod rahe hain.",
+   "run": "2026-12-31",
+   "topic": "Krishna aur Sudama",
+   "piece": "krishna-sudama"
   }
  ]
 }
