@@ -1040,6 +1040,13 @@
    "text": "Aaj ka short (Ganesh ji ki parikrama) pehle se taiyar tha, isliye aaj doosra short nahi banaya.",
    "run": "2027-01-01",
    "piece": "ganesh-parikrama"
+  },
+  {
+   "t": "2027-01-02T21:46:27+05:30",
+   "agent": "director",
+   "status": "working",
+   "text": "Aaj ka run shuru. Team kaam par lag rahi hai.",
+   "run": "2027-01-02"
   }
  ]
 }
